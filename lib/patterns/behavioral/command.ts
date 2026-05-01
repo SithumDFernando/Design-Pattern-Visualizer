@@ -89,6 +89,7 @@ export const commandPattern: PatternDefinition = {
         message: 'new TurnOnCommand(light)',
         explanation: 'Client creates a concrete Command object and passes the Receiver (Light) to it.',
         highlightNodes: ['client', 'command_on', 'receiver'],
+        codeHighlight: { language: 'typescript', startLine: 23, endLine: 29 },
       },
       {
         id: '2',
@@ -97,6 +98,7 @@ export const commandPattern: PatternDefinition = {
         message: 'setCommand(command)',
         explanation: 'Client parameterizes the Invoker (Remote) with the Command.',
         highlightNodes: ['client', 'invoker'],
+        codeHighlight: { language: 'typescript', startLine: 66, endLine: 68 },
       },
       {
         id: '3',
@@ -105,6 +107,7 @@ export const commandPattern: PatternDefinition = {
         message: 'pressButton()',
         explanation: 'At some later point, a user clicks a UI button, triggering the Invoker.',
         highlightNodes: ['client', 'invoker'],
+        codeHighlight: { language: 'typescript', startLine: 70, endLine: 76 },
       },
       {
         id: '4',
@@ -113,6 +116,7 @@ export const commandPattern: PatternDefinition = {
         message: 'execute()',
         explanation: 'The Invoker does not know what the command does, it just calls execute().',
         highlightNodes: ['invoker', 'command_interface', 'command_on'],
+        codeHighlight: { language: 'typescript', startLine: 32, endLine: 35 },
       },
       {
         id: '5',
@@ -121,6 +125,7 @@ export const commandPattern: PatternDefinition = {
         message: 'turnOn()',
         explanation: 'The Command knows exactly which method to call on the Receiver to fulfill the request.',
         highlightNodes: ['command_on', 'receiver'],
+        codeHighlight: { language: 'typescript', startLine: 9, endLine: 12 },
       },
       {
         id: '6',
@@ -129,6 +134,7 @@ export const commandPattern: PatternDefinition = {
         message: 'Light turns on',
         explanation: 'The Receiver executes the actual business logic.',
         highlightNodes: ['receiver'],
+        codeHighlight: { language: 'typescript', startLine: 9, endLine: 12 },
       },
     ],
   },

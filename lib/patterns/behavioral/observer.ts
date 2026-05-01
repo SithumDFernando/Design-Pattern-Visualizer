@@ -92,6 +92,7 @@ export const observerPattern: PatternDefinition = {
         message: 'subscribe(emailAlert)',
         explanation: 'Client registers EmailAlert as an observer',
         highlightNodes: ['subject', 'emailAlert'],
+        codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 },
       },
       {
         id: 'step2',
@@ -100,6 +101,7 @@ export const observerPattern: PatternDefinition = {
         message: 'subscribe(smsAlert)',
         explanation: 'Client registers SMSAlert as an observer',
         highlightNodes: ['subject', 'smsAlert'],
+        codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 },
       },
       {
         id: 'step3',
@@ -108,6 +110,7 @@ export const observerPattern: PatternDefinition = {
         message: 'setState(newData)',
         explanation: 'Client triggers a state change on the Subject',
         highlightNodes: ['subject'],
+        codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 },
       },
       {
         id: 'step4',
@@ -116,6 +119,7 @@ export const observerPattern: PatternDefinition = {
         message: 'update()',
         explanation: 'Subject notifies EmailAlert — it runs update()',
         highlightNodes: ['subject', 'emailAlert'],
+        codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 },
       },
       {
         id: 'step5',
@@ -124,6 +128,7 @@ export const observerPattern: PatternDefinition = {
         message: 'update()',
         explanation: 'Subject notifies SMSAlert — it runs update()',
         highlightNodes: ['subject', 'smsAlert'],
+        codeHighlight: { language: 'typescript', startLine: 29, endLine: 31 },
       },
       {
         id: 'step6',
@@ -132,6 +137,7 @@ export const observerPattern: PatternDefinition = {
         message: 'send()',
         explanation: 'EmailAlert reacts by sending an email internally',
         highlightNodes: ['emailAlert'],
+        codeHighlight: { language: 'typescript', startLine: 23, endLine: 25 },
       },
     ],
   },

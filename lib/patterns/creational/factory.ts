@@ -121,6 +121,7 @@ export const factoryPattern: PatternDefinition = {
         message: 'planDelivery()',
         explanation: 'Client invokes the core business logic on the Logistics object.',
         highlightNodes: ['creator', 'sea_creator'],
+        codeHighlight: { language: 'typescript', startLine: 27, endLine: 33 },
       },
       {
         id: '2',
@@ -129,6 +130,7 @@ export const factoryPattern: PatternDefinition = {
         message: 'createTransport()',
         explanation: 'The abstract class calls the factory method, which is implemented by SeaLogistics.',
         highlightNodes: ['sea_creator'],
+        codeHighlight: { language: 'typescript', startLine: 43, endLine: 45 },
       },
       {
         id: '3',
@@ -137,6 +139,7 @@ export const factoryPattern: PatternDefinition = {
         message: 'new Ship()',
         explanation: 'SeaLogistics instantiates a Ship object.',
         highlightNodes: ['sea_creator', 'sea_product'],
+        codeHighlight: { language: 'typescript', startLine: 13, endLine: 16 },
       },
       {
         id: '4',
@@ -145,6 +148,7 @@ export const factoryPattern: PatternDefinition = {
         message: 'deliver()',
         explanation: 'The core business logic uses the Transport interface to perform the delivery, unaware it is specifically a Ship.',
         highlightNodes: ['creator', 'sea_product'],
+        codeHighlight: { language: 'typescript', startLine: 13, endLine: 16 },
       },
       {
         id: '5',
@@ -153,6 +157,7 @@ export const factoryPattern: PatternDefinition = {
         message: 'return success',
         explanation: 'The delivery planning completes successfully.',
         highlightNodes: ['creator'],
+        codeHighlight: { language: 'typescript', startLine: 27, endLine: 33 },
       },
     ],
   },

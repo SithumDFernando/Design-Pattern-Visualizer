@@ -2,21 +2,22 @@
 
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { ClassDiagram } from './ClassDiagram';
 import { SequenceDiagram } from './SequenceDiagram';
 import { CodeSandbox } from './CodeSandbox';
+import { HomeButton } from './HomeButton';
+import { CircuitDecoration } from './CircuitDecoration';
+import { ComingSoon } from './ComingSoon';
 import { usePatternStepper } from '@/hooks/usePatternStepper';
 import type { PatternDefinition, ClassNode } from '@/lib/patterns/types';
 
 interface PatternPageProps {
   pattern: PatternDefinition;
 }
+
+type ViewMode = 'structure' | 'sequence' | 'before-after';
 
 const difficultyColors = {
   1: 'bg-green-900/50 text-green-400 border-green-700',
@@ -30,199 +31,322 @@ const typeColors = {
   behavioral: 'bg-teal-900/50 text-teal-400 border-teal-700',
 };
 
+const badgeLabels: Record<ViewMode, Record<string, string>> = {
+  structure: {
+    creational: 'Creational',
+    structural: 'Structural',
+    behavioral: 'Behavioral',
+  },
+  sequence: {
+    creational: 'Sequence Interaction',
+    structural: 'Sequence Interaction',
+    behavioral: 'Sequence Interaction',
+  },
+  'before-after': {
+    creational: 'Before / After',
+    structural: 'Before / After',
+    behavioral: 'Before / After',
+  },
+};
+
 export function PatternPage({ pattern }: PatternPageProps) {
+  const [viewMode, setViewMode] = useState<ViewMode>('structure');
   const [selectedNode, setSelectedNode] = useState<ClassNode | null>(null);
-  const { currentStep, total, canNext, canPrev, next, prev } = usePatternStepper(
-    pattern.runtimeSequence.steps
-  );
-  const currentStepData = pattern.runtimeSequence.steps[currentStep];
+  const stepper = usePatternStepper(pattern.runtimeSequence.steps);
+
+  const currentStepData = pattern.runtimeSequence.steps[stepper.currentStep];
+
+  // Get code highlight from current step (only in sequence mode)
+  const codeHighlight = viewMode === 'sequence' ? currentStepData?.codeHighlight : undefined;
+
+  // Dynamic badge text based on view mode
+  const badgeText = badgeLabels[viewMode]?.[pattern.metadata.type] || pattern.metadata.type;
+  const badgeClass = viewMode === 'sequence'
+    ? 'bg-teal-900/50 text-teal-400 border-teal-700'
+    : typeColors[pattern.metadata.type];
 
   return (
-    <div className="max-w-6xl mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="space-y-2">
-        <div className="flex items-center gap-3">
-          <h1 className="text-3xl font-bold text-[#e2e8f0]">{pattern.metadata.name}</h1>
-          <Badge className={typeColors[pattern.metadata.type]}>{pattern.metadata.type}</Badge>
-          <Badge className={difficultyColors[pattern.metadata.difficulty]}>
-            Level {pattern.metadata.difficulty}
-          </Badge>
+    <div className="relative min-h-screen">
+      {/* Circuit board decoration */}
+      <CircuitDecoration />
+
+      <div className="max-w-[1400px] mx-auto p-6 space-y-5 relative z-10">
+        {/* Home Button */}
+        <HomeButton />
+
+        {/* Header */}
+        <div className="space-y-2 mt-2">
+          <div className="flex items-center gap-3">
+            <h1 className="text-4xl font-bold text-[#e2e8f0] tracking-tight">
+              {pattern.metadata.name}
+            </h1>
+            <Badge className={`${badgeClass} border text-sm px-3 py-1`}>
+              {badgeText}
+            </Badge>
+          </div>
+          <p className="text-[#8892a4] text-lg leading-relaxed">
+            {pattern.metadata.intent}
+          </p>
         </div>
-        <p className="text-[#8892a4] text-lg">{pattern.metadata.intent}</p>
-      </div>
 
-      {/* Tabs */}
-      <Tabs defaultValue="structure" className="w-full">
-        <TabsList className="bg-[#1a1d27] border border-[#2a2d3e]">
-          <TabsTrigger value="structure">
-            Structure
-          </TabsTrigger>
-          <TabsTrigger value="runtime">
-            Runtime Sequence
-          </TabsTrigger>
-          {pattern.beforeAfter && (
-            <TabsTrigger value="beforeafter">
-              Before / After
-            </TabsTrigger>
-          )}
-        </TabsList>
-
-        {/* Structure Tab */}
-        <TabsContent value="structure" className="mt-4">
-          <Card className="bg-[#1a1d27] border-[#2a2d3e]">
-            <CardContent className="p-6">
-              <div className="flex flex-col lg:flex-row gap-6">
-                <div className="flex-1 min-w-0 overflow-x-auto">
-                  <ClassDiagram
-                    nodes={pattern.structureDiagram.nodes}
-                    edges={pattern.structureDiagram.edges}
-                    onNodeClick={setSelectedNode}
-                  />
+        {/* Two-column layout */}
+        <div className="flex flex-col lg:flex-row gap-5">
+          {/* Left Column: Architecture Panel */}
+          <div className="flex-1 min-w-0 flex flex-col">
+            <div className="cyber-panel flex-1 flex flex-col">
+              {/* Panel Header with inline toggle */}
+              <div className="panel-header">
+                <h3>Architecture</h3>
+                <div className="view-toggle">
+                  <button
+                    className={viewMode === 'structure' ? 'active' : ''}
+                    onClick={() => setViewMode('structure')}
+                  >
+                    Structure
+                  </button>
+                  <button
+                    className={viewMode === 'sequence' ? 'active' : ''}
+                    onClick={() => setViewMode('sequence')}
+                  >
+                    Sequence
+                  </button>
+                  <button
+                    className={viewMode === 'before-after' ? 'active' : ''}
+                    onClick={() => setViewMode('before-after')}
+                  >
+                    B / A
+                  </button>
                 </div>
-                {selectedNode && (
-                  <div className="w-full lg:w-64 flex-shrink-0 p-4 bg-[#222536] rounded-lg border border-[#2a2d3e]">
-                    <h3 className="font-semibold text-[#e2e8f0] mb-2">{selectedNode.label}</h3>
-                    <p className="text-sm text-[#8892a4] mb-3">«{selectedNode.role}»</p>
-                    <div className="space-y-2">
-                      <div>
-                        <span className="text-xs text-[#6b7280] uppercase">Methods</span>
-                        <ul className="mt-1 space-y-1">
-                          {selectedNode.methods.map((m, i) => (
-                            <li key={i} className="text-sm text-[#a0a8b8] font-mono">
-                              {m}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      {selectedNode.fields && (
-                        <div>
-                          <span className="text-xs text-[#6b7280] uppercase">Fields</span>
-                          <ul className="mt-1 space-y-1">
-                            {selectedNode.fields.map((f, i) => (
-                              <li key={i} className="text-sm text-[#6b7280] font-mono">
-                                {f}
-                              </li>
-                            ))}
-                          </ul>
+              </div>
+
+              {/* Architecture Content */}
+              <div className="flex-1 p-4 overflow-auto">
+                {/* Structure View */}
+                {viewMode === 'structure' && (
+                  <div className="flex flex-col gap-4">
+                    <div className="overflow-x-auto">
+                      <ClassDiagram
+                        nodes={pattern.structureDiagram.nodes}
+                        edges={pattern.structureDiagram.edges}
+                        onNodeClick={setSelectedNode}
+                      />
+                    </div>
+                    {/* Node detail panel */}
+                    {selectedNode && (
+                      <div className="p-4 bg-[#222536] rounded-lg border border-[#2a2d3e]">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-semibold text-[#e2e8f0]">{selectedNode.label}</h4>
+                          <button
+                            onClick={() => setSelectedNode(null)}
+                            className="text-[#8892a4] hover:text-[#e2e8f0] transition-colors"
+                          >
+                            ✕
+                          </button>
                         </div>
-                      )}
+                        <p className="text-sm text-[#8892a4] mb-3">«{selectedNode.role}»</p>
+                        <div className="space-y-2">
+                          <div>
+                            <span className="text-xs text-[#6b7280] uppercase tracking-wider">Methods</span>
+                            <ul className="mt-1 space-y-1">
+                              {selectedNode.methods.map((m, i) => (
+                                <li key={i} className="text-sm text-[#a0a8b8] font-mono">
+                                  {m}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          {selectedNode.fields && (
+                            <div>
+                              <span className="text-xs text-[#6b7280] uppercase tracking-wider">Fields</span>
+                              <ul className="mt-1 space-y-1">
+                                {selectedNode.fields.map((f, i) => (
+                                  <li key={i} className="text-sm text-[#6b7280] font-mono">
+                                    {f}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Sequence View */}
+                {viewMode === 'sequence' && (
+                  <div className="flex flex-col gap-4">
+                    <div className="overflow-x-auto">
+                      <SequenceDiagram
+                        actors={pattern.runtimeSequence.actors}
+                        steps={pattern.runtimeSequence.steps}
+                        currentStep={stepper.currentStep}
+                      />
                     </div>
                   </div>
                 )}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
-        {/* Runtime Tab */}
-        <TabsContent value="runtime" className="mt-4">
-          <Card className="bg-[#1a1d27] border-[#2a2d3e]">
-            <CardContent className="p-6">
-              <div className="flex flex-col lg:flex-row gap-6">
-                <div className="flex-1 min-w-0 overflow-x-auto">
-                  <ClassDiagram
-                    nodes={pattern.structureDiagram.nodes}
-                    edges={pattern.structureDiagram.edges}
-                    activeNodeIds={currentStepData?.highlightNodes || []}
-                  />
-                </div>
-                <div className="w-full lg:w-80 flex-shrink-0 space-y-4">
-                  <SequenceDiagram
-                    actors={pattern.runtimeSequence.actors}
-                    steps={pattern.runtimeSequence.steps}
-                    currentStep={currentStep}
-                  />
-                  {/* Step Controls */}
-                  <div className="flex items-center justify-between gap-2 p-4 bg-[#222536] rounded-lg flex-wrap">
-                    <Button
-                      variant="outline"
-                      onClick={prev}
-                      disabled={!canPrev}
-                      className="border-[#2a2d3e] text-[#e2e8f0] hover:bg-[#2a2d3e] disabled:opacity-30 disabled:cursor-not-allowed"
+                {/* Before/After View */}
+                {viewMode === 'before-after' && (
+                  <ComingSoon />
+                )}
+              </div>
+
+              {/* Step Controls — only in sequence mode */}
+              {viewMode === 'sequence' && (
+                <div className="p-4 space-y-3 border-t border-[#2a2d3e]">
+                  {/* Media player controls */}
+                  <div className="step-controls">
+                    {/* Skip to start */}
+                    <button
+                      className="step-btn"
+                      onClick={stepper.skipToStart}
+                      title="Skip to start"
                     >
-                      Previous
-                    </Button>
-                    <span className="text-[#8892a4] text-sm">
-                      Step {currentStep + 1} of {total}
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                        <rect x="1" y="2" width="2" height="10" />
+                        <path d="M12 2L5 7L12 12V2Z" />
+                      </svg>
+                    </button>
+
+                    {/* Previous */}
+                    <button
+                      className="step-btn"
+                      onClick={stepper.prev}
+                      disabled={!stepper.canPrev}
+                      title="Previous step"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                        <path d="M11 2L4 7L11 12V2Z" />
+                        <rect x="2" y="2" width="2" height="10" />
+                      </svg>
+                    </button>
+
+                    {/* Play / Pause */}
+                    <button
+                      className="step-btn play-btn"
+                      onClick={stepper.isPlaying ? stepper.pause : stepper.play}
+                      title={stepper.isPlaying ? 'Pause' : 'Play'}
+                    >
+                      {stepper.isPlaying ? (
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                          <rect x="3" y="2" width="4" height="12" rx="1" />
+                          <rect x="9" y="2" width="4" height="12" rx="1" />
+                        </svg>
+                      ) : (
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                          <path d="M4 2L13 8L4 14V2Z" />
+                        </svg>
+                      )}
+                    </button>
+
+                    {/* Next */}
+                    <button
+                      className="step-btn"
+                      onClick={stepper.next}
+                      disabled={!stepper.canNext}
+                      title="Next step"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                        <path d="M3 2L10 7L3 12V2Z" />
+                        <rect x="10" y="2" width="2" height="10" />
+                      </svg>
+                    </button>
+
+                    {/* Skip to end */}
+                    <button
+                      className="step-btn"
+                      onClick={stepper.skipToEnd}
+                      title="Skip to end"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                        <path d="M2 2L9 7L2 12V2Z" />
+                        <rect x="11" y="2" width="2" height="10" />
+                      </svg>
+                    </button>
+
+                    {/* Stop */}
+                    <button
+                      className="step-btn"
+                      onClick={stepper.stop}
+                      title="Stop and reset"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                        <rect x="2" y="2" width="10" height="10" rx="1" />
+                      </svg>
+                    </button>
+
+                    {/* Step counter */}
+                    <span className="step-counter">
+                      Step {stepper.currentStep + 1} of {stepper.total}
                     </span>
-                    <Button
-                      variant="outline"
-                      onClick={next}
-                      disabled={!canNext}
-                      className="border-[#2a2d3e] text-[#e2e8f0] hover:bg-[#2a2d3e] disabled:opacity-30 disabled:cursor-not-allowed"
-                    >
-                      Next
-                    </Button>
+
+                    {/* Speed selector */}
+                    <div className="speed-selector">
+                      {[1000, 2000, 3000].map((speed) => (
+                        <button
+                          key={speed}
+                          className={`speed-btn ${stepper.playbackSpeed === speed ? 'active' : ''}`}
+                          onClick={() => stepper.setPlaybackSpeed(speed)}
+                        >
+                          {speed / 1000}s
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
+                  {/* Explanation card */}
                   {currentStepData && (
-                    <div className="p-4 bg-[#00d9b8]/10 rounded-lg border border-[#00d9b8]">
-                      <p className="text-[#e2e8f0] font-medium">{currentStepData.explanation}</p>
+                    <div className="explanation-card">
+                      <p>{currentStepData.explanation}</p>
                     </div>
                   )}
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* Before/After Tab */}
-        {pattern.beforeAfter && (
-          <TabsContent value="beforeafter" className="mt-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-[#1a1d27] border-[#2a2d3e]">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-semibold text-[#e2e8f0] mb-4">Before</h3>
-                  <p className="text-[#8892a4] mb-4">{pattern.beforeAfter.before.description}</p>
-                  <ClassDiagram
-                    nodes={pattern.beforeAfter.before.nodes}
-                    edges={pattern.beforeAfter.before.edges}
-                  />
-                </CardContent>
-              </Card>
-              <Card className="bg-[#1a1d27] border-[#2a2d3e]">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-semibold text-[#e2e8f0] mb-4">After</h3>
-                  <p className="text-[#8892a4] mb-4">{pattern.beforeAfter.after.description}</p>
-                  <ClassDiagram
-                    nodes={pattern.beforeAfter.after.nodes}
-                    edges={pattern.beforeAfter.after.edges}
-                  />
-                </CardContent>
-              </Card>
+              )}
             </div>
-          </TabsContent>
-        )}
-      </Tabs>
+          </div>
 
-      {/* Code Examples */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-[#e2e8f0]">Code Examples</h2>
-        <CodeSandbox codeExamples={pattern.codeExamples} />
-      </div>
-
-      {/* Related Patterns */}
-      {pattern.metadata.relatedPatterns.length > 0 && (
-        <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-[#e2e8f0] flex items-center gap-2">
-            <span className="w-1 h-1 rounded-full bg-[#00d9b8]"></span>
-            Related Patterns
-          </h2>
-          <div className="flex gap-2 flex-wrap">
-            {pattern.metadata.relatedPatterns.map((relatedId) => (
-              <Link
-                key={relatedId}
-                href={`/patterns/${pattern.metadata.type}/${relatedId}`}
-              >
-                <Badge
-                  className="cursor-pointer hover:bg-[#00d9b8] hover:text-[#0f1117] transition-colors"
-                >
-                  {relatedId}
-                </Badge>
-              </Link>
-            ))}
+          {/* Right Column: Code Examples */}
+          <div className="w-full lg:w-[45%] flex-shrink-0">
+            <div className="flex flex-col h-full">
+              <h3 className="text-sm font-semibold text-[#e2e8f0] mb-2 tracking-wide">
+                Code Examples
+              </h3>
+              <div className="flex-1 min-h-[400px]">
+                <CodeSandbox
+                  codeExamples={pattern.codeExamples}
+                  highlightLines={codeHighlight ? {
+                    startLine: codeHighlight.startLine,
+                    endLine: codeHighlight.endLine,
+                  } : undefined}
+                  activeLanguage={codeHighlight?.language}
+                />
+              </div>
+            </div>
           </div>
         </div>
-      )}
+
+        {/* Related Patterns */}
+        {pattern.metadata.relatedPatterns.length > 0 && (
+          <div className="space-y-3 pt-4 border-t border-[#2a2d3e]/50">
+            <h2 className="text-sm font-semibold text-[#8892a4] uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00d9b8]" />
+              Related Patterns
+            </h2>
+            <div className="flex gap-2 flex-wrap">
+              {pattern.metadata.relatedPatterns.map((relatedId) => (
+                <a
+                  key={relatedId}
+                  href={`/patterns/${pattern.metadata.type}/${relatedId}`}
+                  className="px-3 py-1.5 rounded-lg text-sm bg-[#1a1d27] border border-[#2a2d3e] text-[#8892a4] hover:text-[#00d9b8] hover:border-[#00d9b8] transition-all cursor-pointer"
+                >
+                  {relatedId}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

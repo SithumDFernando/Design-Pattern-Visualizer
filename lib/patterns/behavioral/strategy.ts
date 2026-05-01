@@ -76,6 +76,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'setStrategy(new DrivingStrategy())',
         explanation: 'Client configures the Navigator to use the driving algorithm.',
         highlightNodes: ['context', 'strategy_a'],
+        codeHighlight: { language: 'typescript', startLine: 38, endLine: 40 },
       },
       {
         id: '2',
@@ -84,6 +85,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'buildRoute("Home", "Work")',
         explanation: 'Client requests a route to be built.',
         highlightNodes: ['context'],
+        codeHighlight: { language: 'typescript', startLine: 44, endLine: 48 },
       },
       {
         id: '3',
@@ -92,6 +94,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'buildRoute("Home", "Work")',
         explanation: 'Navigator delegates the actual routing computation to the active Strategy.',
         highlightNodes: ['context', 'strategy_a'],
+        codeHighlight: { language: 'typescript', startLine: 8, endLine: 10 },
       },
       {
         id: '4',
@@ -100,6 +103,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'returns driving route',
         explanation: 'DrivingStrategy returns a route optimized for cars.',
         highlightNodes: ['strategy_a', 'context'],
+        codeHighlight: { language: 'typescript', startLine: 8, endLine: 10 },
       },
       {
         id: '5',
@@ -108,6 +112,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'setStrategy(new WalkingStrategy())',
         explanation: 'Client dynamically swaps the behavior at runtime.',
         highlightNodes: ['context', 'strategy_b'],
+        codeHighlight: { language: 'typescript', startLine: 38, endLine: 40 },
       },
       {
         id: '6',
@@ -116,6 +121,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'buildRoute("Home", "Work")',
         explanation: 'Client makes the exact same request as before.',
         highlightNodes: ['context'],
+        codeHighlight: { language: 'typescript', startLine: 44, endLine: 48 },
       },
       {
         id: '7',
@@ -124,6 +130,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'buildRoute("Home", "Work")',
         explanation: 'Navigator delegates to the new Strategy.',
         highlightNodes: ['context', 'strategy_b'],
+        codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 },
       },
       {
         id: '8',
@@ -132,6 +139,7 @@ export const strategyPattern: PatternDefinition = {
         message: 'returns walking route',
         explanation: 'WalkingStrategy returns a route optimized for pedestrians.',
         highlightNodes: ['strategy_b', 'context'],
+        codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 },
       },
     ],
   },

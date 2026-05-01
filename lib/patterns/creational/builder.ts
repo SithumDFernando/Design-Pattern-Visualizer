@@ -81,6 +81,7 @@ export const builderPattern: PatternDefinition = {
         message: 'reset()',
         explanation: 'Director initializes the builder to start a fresh query object.',
         highlightNodes: ['director', 'builder_interface', 'concrete_builder'],
+        codeHighlight: { language: 'typescript', startLine: 35, endLine: 38 },
       },
       {
         id: '2',
@@ -89,6 +90,7 @@ export const builderPattern: PatternDefinition = {
         message: 'new Query()',
         explanation: 'Builder creates an empty Query object internally.',
         highlightNodes: ['concrete_builder', 'product'],
+        codeHighlight: { language: 'typescript', startLine: 2, endLine: 6 },
       },
       {
         id: '3',
@@ -97,6 +99,7 @@ export const builderPattern: PatternDefinition = {
         message: 'select("users", ["id", "name"])',
         explanation: 'Director instructs the builder to set the SELECT clause.',
         highlightNodes: ['director', 'concrete_builder'],
+        codeHighlight: { language: 'typescript', startLine: 40, endLine: 43 },
       },
       {
         id: '4',
@@ -105,6 +108,7 @@ export const builderPattern: PatternDefinition = {
         message: 'where("age > 18")',
         explanation: 'Director instructs the builder to add a WHERE condition.',
         highlightNodes: ['director', 'concrete_builder'],
+        codeHighlight: { language: 'typescript', startLine: 46, endLine: 49 },
       },
       {
         id: '5',
@@ -113,6 +117,7 @@ export const builderPattern: PatternDefinition = {
         message: 'limit(10)',
         explanation: 'Director instructs the builder to add a LIMIT clause.',
         highlightNodes: ['director', 'concrete_builder'],
+        codeHighlight: { language: 'typescript', startLine: 51, endLine: 54 },
       },
       {
         id: '6',
@@ -121,6 +126,7 @@ export const builderPattern: PatternDefinition = {
         message: 'getResult()',
         explanation: 'Director requests the final assembled query object from the builder.',
         highlightNodes: ['director', 'concrete_builder'],
+        codeHighlight: { language: 'typescript', startLine: 56, endLine: 60 },
       },
       {
         id: '7',
@@ -129,6 +135,7 @@ export const builderPattern: PatternDefinition = {
         message: 'return Query',
         explanation: 'The fully constructed Query object is returned to the Director/Client.',
         highlightNodes: ['director', 'product'],
+        codeHighlight: { language: 'typescript', startLine: 56, endLine: 60 },
       },
     ],
   },

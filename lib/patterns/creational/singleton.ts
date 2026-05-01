@@ -60,6 +60,7 @@ export const singletonPattern: PatternDefinition = {
         message: 'getInstance()',
         explanation: 'Client A requests the database connection instance for the first time.',
         highlightNodes: ['client', 'singleton'],
+        codeHighlight: { language: 'typescript', startLine: 16, endLine: 21 },
       },
       {
         id: '2',
@@ -68,6 +69,7 @@ export const singletonPattern: PatternDefinition = {
         message: 'new DatabaseConnection()',
         explanation: 'The Singleton detects no instance exists, so it creates one privately.',
         highlightNodes: ['singleton'],
+        codeHighlight: { language: 'typescript', startLine: 7, endLine: 11 },
       },
       {
         id: '3',
@@ -76,6 +78,7 @@ export const singletonPattern: PatternDefinition = {
         message: 'getInstance()',
         explanation: 'Later, Client B requests the database connection instance.',
         highlightNodes: ['client', 'singleton'],
+        codeHighlight: { language: 'typescript', startLine: 16, endLine: 21 },
       },
       {
         id: '4',
@@ -84,6 +87,7 @@ export const singletonPattern: PatternDefinition = {
         message: 'return existing instance',
         explanation: 'The Singleton returns the exact same instance that was created for Client A. No new connection is made.',
         highlightNodes: ['singleton'],
+        codeHighlight: { language: 'typescript', startLine: 16, endLine: 21 },
       },
       {
         id: '5',
@@ -92,6 +96,7 @@ export const singletonPattern: PatternDefinition = {
         message: 'query("SELECT * FROM users")',
         explanation: 'Client B uses the shared connection to execute a query.',
         highlightNodes: ['client', 'singleton'],
+        codeHighlight: { language: 'typescript', startLine: 25, endLine: 27 },
       },
     ],
   },

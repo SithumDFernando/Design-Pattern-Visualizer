@@ -76,6 +76,7 @@ export const decoratorPattern: PatternDefinition = {
         message: 'send("Alert!")',
         explanation: 'Client sends a message to the outermost wrapper (SlackDecorator).',
         highlightNodes: ['slack_decorator'],
+        codeHighlight: { language: 'typescript', startLine: 22, endLine: 25 },
       },
       {
         id: '2',
@@ -84,6 +85,7 @@ export const decoratorPattern: PatternDefinition = {
         message: 'super.send("Alert!")',
         explanation: 'SlackDecorator delegates the core work to the object it wraps (SMSDecorator).',
         highlightNodes: ['slack_decorator', 'sms_decorator'],
+        codeHighlight: { language: 'typescript', startLine: 14, endLine: 19 },
       },
       {
         id: '3',
@@ -92,6 +94,7 @@ export const decoratorPattern: PatternDefinition = {
         message: 'super.send("Alert!")',
         explanation: 'SMSDecorator delegates to the base component (EmailNotifier).',
         highlightNodes: ['sms_decorator', 'concrete_component'],
+        codeHighlight: { language: 'typescript', startLine: 8, endLine: 10 },
       },
       {
         id: '4',
@@ -100,6 +103,7 @@ export const decoratorPattern: PatternDefinition = {
         message: 'Emails message',
         explanation: 'Base component performs its core behavior (sending an email) and returns control.',
         highlightNodes: ['concrete_component'],
+        codeHighlight: { language: 'typescript', startLine: 8, endLine: 10 },
       },
       {
         id: '5',
@@ -108,6 +112,7 @@ export const decoratorPattern: PatternDefinition = {
         message: 'Sends SMS',
         explanation: 'SMSDecorator performs its added behavior (sending an SMS) and returns control.',
         highlightNodes: ['sms_decorator'],
+        codeHighlight: { language: 'typescript', startLine: 14, endLine: 19 },
       },
       {
         id: '6',
@@ -116,6 +121,7 @@ export const decoratorPattern: PatternDefinition = {
         message: 'Sends Slack message',
         explanation: 'SlackDecorator performs its added behavior (sending to Slack) and finishes.',
         highlightNodes: ['slack_decorator'],
+        codeHighlight: { language: 'typescript', startLine: 22, endLine: 25 },
       },
     ],
   },

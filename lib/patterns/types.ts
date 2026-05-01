@@ -38,6 +38,12 @@ export interface Actor {
   role: string;
 }
 
+export interface CodeHighlight {
+  language: 'typescript' | 'python' | 'java' | 'go';
+  startLine: number;
+  endLine: number;
+}
+
 export interface Step {
   id: string;
   from: string;
@@ -45,6 +51,7 @@ export interface Step {
   message: string;
   explanation: string;
   highlightNodes: string[];
+  codeHighlight?: CodeHighlight;
 }
 
 export interface StructureDiagram {
