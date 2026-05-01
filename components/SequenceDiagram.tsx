@@ -2,6 +2,7 @@
 
 'use client';
 
+import { useRef, useEffect } from 'react';
 import type { Actor, Step } from '@/lib/patterns/types';
 
 interface SequenceDiagramProps {
@@ -22,6 +23,26 @@ export function SequenceDiagram({
   const headerHeight = 60;
   const stepHeight = 70;
   const totalHeight = headerHeight + steps.length * stepHeight + 40;
+  
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    if (!svgRef.current) return;
+    const scrollContainer = svgRef.current.closest('.overflow-y-auto');
+    if (!scrollContainer) return;
+
+    // Small delay to ensure render is complete
+    const timer = setTimeout(() => {
+      const stepY = getStepY(currentStep);
+      // Center the active step vertically in the scroll container
+      scrollContainer.scrollTo({
+        top: Math.max(0, stepY - scrollContainer.clientHeight / 2 + 50),
+        behavior: 'smooth'
+      });
+    }, 50);
+
+    return () => clearTimeout(timer);
+  }, [currentStep]);
 
   const getActorX = (index: number) => {
     return sidePadding + index * (actorWidth + actorGap);
@@ -144,11 +165,13 @@ export function SequenceDiagram({
 
   return (
     <svg
+      ref={svgRef}
       width="100%"
       height={totalHeight}
       viewBox={`0 0 ${totalWidth} ${totalHeight}`}
       preserveAspectRatio="xMidYMin meet"
       className="overflow-visible"
+      style={{ minWidth: totalWidth }}
       role="img"
       aria-label="Sequence Diagram"
     >

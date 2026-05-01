@@ -450,6 +450,7 @@ export function ClassDiagram({
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="xMidYMin meet"
       className="overflow-visible"
+      style={{ minWidth: width }}
       role="img"
       aria-label="Class Diagram"
     >

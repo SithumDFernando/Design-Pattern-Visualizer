@@ -60,7 +60,13 @@ export const singletonPattern: PatternDefinition = {
         message: 'getInstance()',
         explanation: 'Client A requests the database connection instance for the first time.',
         highlightNodes: ['client', 'singleton'],
-        codeHighlight: { typescript: { startLine: 16, endLine: 21 } },
+        codeHighlight: {
+          typescript: { startLine: 17, endLine: 22 },
+          python: { startLine: 6, endLine: 11 },
+          java: { startLine: 12, endLine: 17 },
+          cpp: { startLine: 19, endLine: 24 },
+          go: { startLine: 16, endLine: 23 }
+        },
       },
       {
         id: '2',
@@ -69,7 +75,13 @@ export const singletonPattern: PatternDefinition = {
         message: 'new DatabaseConnection()',
         explanation: 'The Singleton detects no instance exists, so it creates one privately.',
         highlightNodes: ['singleton'],
-        codeHighlight: { typescript: { startLine: 7, endLine: 11 } },
+        codeHighlight: {
+          typescript: { startLine: 8, endLine: 12 },
+          python: { startLine: 6, endLine: 10 },
+          java: { startLine: 7, endLine: 10 },
+          cpp: { startLine: 10, endLine: 13 },
+          go: { startLine: 17, endLine: 21 }
+        },
       },
       {
         id: '3',
@@ -78,7 +90,13 @@ export const singletonPattern: PatternDefinition = {
         message: 'getInstance()',
         explanation: 'Later, Client B requests the database connection instance.',
         highlightNodes: ['client', 'singleton'],
-        codeHighlight: { typescript: { startLine: 16, endLine: 21 } },
+        codeHighlight: {
+          typescript: { startLine: 17, endLine: 22 },
+          python: { startLine: 6, endLine: 11 },
+          java: { startLine: 12, endLine: 17 },
+          cpp: { startLine: 19, endLine: 24 },
+          go: { startLine: 16, endLine: 23 }
+        },
       },
       {
         id: '4',
@@ -87,7 +105,13 @@ export const singletonPattern: PatternDefinition = {
         message: 'return existing instance',
         explanation: 'The Singleton returns the exact same instance that was created for Client A. No new connection is made.',
         highlightNodes: ['singleton'],
-        codeHighlight: { typescript: { startLine: 16, endLine: 21 } },
+        codeHighlight: {
+          typescript: { startLine: 17, endLine: 22 },
+          python: { startLine: 6, endLine: 11 },
+          java: { startLine: 12, endLine: 17 },
+          cpp: { startLine: 19, endLine: 24 },
+          go: { startLine: 16, endLine: 23 }
+        },
       },
       {
         id: '5',
@@ -96,7 +120,13 @@ export const singletonPattern: PatternDefinition = {
         message: 'query("SELECT * FROM users")',
         explanation: 'Client B uses the shared connection to execute a query.',
         highlightNodes: ['client', 'singleton'],
-        codeHighlight: { typescript: { startLine: 25, endLine: 27 } },
+        codeHighlight: {
+          typescript: { startLine: 26, endLine: 28 },
+          python: { startLine: 13, endLine: 14 },
+          java: { startLine: 19, endLine: 21 },
+          cpp: { startLine: 26, endLine: 28 },
+          go: { startLine: 25, endLine: 27 }
+        },
       },
     ],
   },
@@ -152,5 +182,156 @@ function clientCode() {
 
 clientCode();
 `,
+    python: `import random
+
+class DatabaseConnection:
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            print("[DB] Initializing new database connection...")
+            cls._instance = super(DatabaseConnection, cls).__new__(cls)
+            cls._instance.connection_id = random.randint(1000, 9999)
+        return cls._instance
+
+    def query(self, sql: str):
+        print(f"[DB Connection #{self.connection_id}] Executing query: {sql}")
+
+def client_code():
+    print("Client A requests a connection...")
+    conn1 = DatabaseConnection()
+    conn1.query("SELECT * FROM users")
+    
+    print("\\nClient B requests a connection...")
+    conn2 = DatabaseConnection()
+    conn2.query("SELECT * FROM orders")
+    
+    if conn1 is conn2:
+        print("Yes, both variables contain the same instance.")`,
+    java: `import java.util.Random;
+
+class DatabaseConnection {
+    private static DatabaseConnection instance;
+    private int connectionId;
+
+    private DatabaseConnection() {
+        connectionId = new Random().nextInt(10000);
+        System.out.println("[DB] Initializing new database connection #" + connectionId + "...");
+    }
+
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+
+    public void query(String sql) {
+        System.out.println("[DB Connection #" + connectionId + "] Executing query: " + sql);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Client A requests a connection...");
+        DatabaseConnection conn1 = DatabaseConnection.getInstance();
+        conn1.query("SELECT * FROM users");
+
+        System.out.println("\\nClient B requests a connection...");
+        DatabaseConnection conn2 = DatabaseConnection.getInstance();
+        conn2.query("SELECT * FROM orders");
+
+        if (conn1 == conn2) {
+            System.out.println("Yes, both variables contain the same instance.");
+        }
+    }
+}`,
+    cpp: `#include <iostream>
+#include <string>
+#include <cstdlib>
+
+class DatabaseConnection {
+private:
+    static DatabaseConnection* instance;
+    int connectionId;
+
+    DatabaseConnection() {
+        connectionId = rand() % 10000;
+        std::cout << "[DB] Initializing new database connection #" << connectionId << "...\\n";
+    }
+
+public:
+    DatabaseConnection(const DatabaseConnection&) = delete;
+    DatabaseConnection& operator=(const DatabaseConnection&) = delete;
+
+    static DatabaseConnection* getInstance() {
+        if (instance == nullptr) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+
+    void query(const std::string& sql) {
+        std::cout << "[DB Connection #" << connectionId << "] Executing query: " << sql << "\\n";
+    }
+};
+
+DatabaseConnection* DatabaseConnection::instance = nullptr;
+
+int main() {
+    std::cout << "Client A requests a connection...\\n";
+    DatabaseConnection* conn1 = DatabaseConnection::getInstance();
+    conn1->query("SELECT * FROM users");
+
+    std::cout << "\\nClient B requests a connection...\\n";
+    DatabaseConnection* conn2 = DatabaseConnection::getInstance();
+    conn2->query("SELECT * FROM orders");
+
+    if (conn1 == conn2) {
+        std::cout << "Yes, both variables contain the same instance.\\n";
+    }
+}`,
+    go: `package main
+
+import (
+	"fmt"
+	"math/rand"
+	"sync"
+)
+
+type DatabaseConnection struct {
+	connectionId int
+}
+
+var instance *DatabaseConnection
+var once sync.Once
+
+func GetInstance() *DatabaseConnection {
+	once.Do(func() {
+		id := rand.Intn(10000)
+		fmt.Printf("[DB] Initializing new database connection #%d...\\n", id)
+		instance = &DatabaseConnection{connectionId: id}
+	})
+	return instance
+}
+
+func (db *DatabaseConnection) Query(sql string) {
+	fmt.Printf("[DB Connection #%d] Executing query: %s\\n", db.connectionId, sql)
+}
+
+func main() {
+	fmt.Println("Client A requests a connection...")
+	conn1 := GetInstance()
+	conn1.Query("SELECT * FROM users")
+
+	fmt.Println("\\nClient B requests a connection...")
+	conn2 := GetInstance()
+	conn2.Query("SELECT * FROM orders")
+
+	if conn1 == conn2 {
+		fmt.Println("Yes, both variables contain the same instance.")
+	}
+}
+`
   },
 };

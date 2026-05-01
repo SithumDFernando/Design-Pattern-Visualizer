@@ -81,7 +81,13 @@ export const builderPattern: PatternDefinition = {
         message: 'reset()',
         explanation: 'Director initializes the builder to start a fresh query object.',
         highlightNodes: ['director', 'builder_interface', 'concrete_builder'],
-        codeHighlight: { typescript: { startLine: 35, endLine: 38 } },
+        codeHighlight: {
+          typescript: { startLine: 39, endLine: 42 },
+          python: { startLine: 21, endLine: 23 },
+          java: { startLine: 30, endLine: 33 },
+          cpp: { startLine: 37, endLine: 40 },
+          go: { startLine: 43, endLine: 46 }
+        },
       },
       {
         id: '2',
@@ -90,7 +96,13 @@ export const builderPattern: PatternDefinition = {
         message: 'new Query()',
         explanation: 'Builder creates an empty Query object internally.',
         highlightNodes: ['concrete_builder', 'product'],
-        codeHighlight: { typescript: { startLine: 2, endLine: 6 } },
+        codeHighlight: {
+          typescript: { startLine: 2, endLine: 6 },
+          python: { startLine: 1, endLine: 6 },
+          java: { startLine: 4, endLine: 8 },
+          cpp: { startLine: 5, endLine: 10 },
+          go: { startLine: 8, endLine: 13 }
+        },
       },
       {
         id: '3',
@@ -99,7 +111,13 @@ export const builderPattern: PatternDefinition = {
         message: 'select("users", ["id", "name"])',
         explanation: 'Director instructs the builder to set the SELECT clause.',
         highlightNodes: ['director', 'concrete_builder'],
-        codeHighlight: { typescript: { startLine: 40, endLine: 43 } },
+        codeHighlight: {
+          typescript: { startLine: 44, endLine: 48 },
+          python: { startLine: 25, endLine: 28 },
+          java: { startLine: 35, endLine: 39 },
+          cpp: { startLine: 42, endLine: 46 },
+          go: { startLine: 48, endLine: 52 }
+        },
       },
       {
         id: '4',
@@ -108,7 +126,13 @@ export const builderPattern: PatternDefinition = {
         message: 'where("age > 18")',
         explanation: 'Director instructs the builder to add a WHERE condition.',
         highlightNodes: ['director', 'concrete_builder'],
-        codeHighlight: { typescript: { startLine: 46, endLine: 49 } },
+        codeHighlight: {
+          typescript: { startLine: 50, endLine: 53 },
+          python: { startLine: 30, endLine: 32 },
+          java: { startLine: 41, endLine: 44 },
+          cpp: { startLine: 48, endLine: 51 },
+          go: { startLine: 54, endLine: 57 }
+        },
       },
       {
         id: '5',
@@ -117,7 +141,13 @@ export const builderPattern: PatternDefinition = {
         message: 'limit(10)',
         explanation: 'Director instructs the builder to add a LIMIT clause.',
         highlightNodes: ['director', 'concrete_builder'],
-        codeHighlight: { typescript: { startLine: 51, endLine: 54 } },
+        codeHighlight: {
+          typescript: { startLine: 55, endLine: 58 },
+          python: { startLine: 34, endLine: 36 },
+          java: { startLine: 46, endLine: 49 },
+          cpp: { startLine: 53, endLine: 56 },
+          go: { startLine: 59, endLine: 62 }
+        },
       },
       {
         id: '6',
@@ -126,7 +156,13 @@ export const builderPattern: PatternDefinition = {
         message: 'getResult()',
         explanation: 'Director requests the final assembled query object from the builder.',
         highlightNodes: ['director', 'concrete_builder'],
-        codeHighlight: { typescript: { startLine: 56, endLine: 60 } },
+        codeHighlight: {
+          typescript: { startLine: 60, endLine: 64 },
+          python: { startLine: 38, endLine: 41 },
+          java: { startLine: 51, endLine: 55 },
+          cpp: { startLine: 58, endLine: 62 },
+          go: { startLine: 64, endLine: 68 }
+        },
       },
       {
         id: '7',
@@ -135,7 +171,13 @@ export const builderPattern: PatternDefinition = {
         message: 'return Query',
         explanation: 'The fully constructed Query object is returned to the Director/Client.',
         highlightNodes: ['director', 'product'],
-        codeHighlight: { typescript: { startLine: 56, endLine: 60 } },
+        codeHighlight: {
+          typescript: { startLine: 60, endLine: 64 },
+          python: { startLine: 38, endLine: 41 },
+          java: { startLine: 51, endLine: 55 },
+          cpp: { startLine: 58, endLine: 62 },
+          go: { startLine: 64, endLine: 68 }
+        },
       },
     ],
   },
@@ -234,5 +276,272 @@ const director = new QueryDirector();
 const activeUsersQuery = director.buildActiveUsersQuery(builder);
 console.log(activeUsersQuery.getSQL());
 `,
+    python: `class Query:
+    def __init__(self):
+        self.table = ''
+        self.fields = []
+        self.conditions = []
+        self.limit_count = None
+
+    def get_sql(self) -> str:
+        select = ', '.join(self.fields) if self.fields else '*'
+        sql = f"SELECT {select} FROM {self.table}"
+        if self.conditions:
+            sql += f" WHERE {' AND '.join(self.conditions)}"
+        if self.limit_count:
+            sql += f" LIMIT {self.limit_count}"
+        return sql + ';'
+
+class SQLQueryBuilder:
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.query = Query()
+        return self
+
+    def select(self, table: str, fields=None):
+        self.query.table = table
+        self.query.fields = fields or []
+        return self
+
+    def where(self, condition: str):
+        self.query.conditions.append(condition)
+        return self
+
+    def limit(self, count: int):
+        self.query.limit_count = count
+        return self
+
+    def get_result(self) -> Query:
+        result = self.query
+        self.reset()
+        return result
+
+# Client Code
+builder = SQLQueryBuilder()
+query = builder.select('products', ['name', 'price']) \\
+               .where('price > 100') \\
+               .limit(5) \\
+               .get_result()
+print(query.get_sql())`,
+    java: `import java.util.ArrayList;
+import java.util.List;
+
+class Query {
+    public String table = "";
+    public List<String> fields = new ArrayList<>();
+    public List<String> conditions = new ArrayList<>();
+    public Integer limitCount = null;
+
+    public String getSQL() {
+        String select = fields.isEmpty() ? "*" : String.join(", ", fields);
+        StringBuilder sql = new StringBuilder("SELECT " + select + " FROM " + table);
+        if (!conditions.isEmpty()) {
+            sql.append(" WHERE ").append(String.join(" AND ", conditions));
+        }
+        if (limitCount != null) {
+            sql.append(" LIMIT ").append(limitCount);
+        }
+        return sql.toString() + ";";
+    }
+}
+
+class SQLQueryBuilder {
+    private Query query;
+
+    public SQLQueryBuilder() {
+        this.reset();
+    }
+
+    public SQLQueryBuilder reset() {
+        this.query = new Query();
+        return this;
+    }
+
+    public SQLQueryBuilder select(String table, List<String> fields) {
+        this.query.table = table;
+        this.query.fields = fields != null ? fields : new ArrayList<>();
+        return this;
+    }
+
+    public SQLQueryBuilder where(String condition) {
+        this.query.conditions.add(condition);
+        return this;
+    }
+
+    public SQLQueryBuilder limit(int count) {
+        this.query.limitCount = count;
+        return this;
+    }
+
+    public Query getResult() {
+        Query result = this.query;
+        this.reset();
+        return result;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        SQLQueryBuilder builder = new SQLQueryBuilder();
+        Query query = builder.select("products", List.of("name", "price"))
+                             .where("price > 100")
+                             .limit(5)
+                             .getResult();
+        System.out.println(query.getSQL());
+    }
+}`,
+    cpp: `#include <iostream>
+#include <vector>
+#include <string>
+
+class Query {
+public:
+    std::string table;
+    std::vector<std::string> fields;
+    std::vector<std::string> conditions;
+    int limitCount = -1;
+
+    std::string getSQL() {
+        std::string select = fields.empty() ? "*" : fields[0];
+        for (size_t i = 1; i < fields.size(); ++i) select += ", " + fields[i];
+        
+        std::string sql = "SELECT " + select + " FROM " + table;
+        
+        if (!conditions.empty()) {
+            sql += " WHERE " + conditions[0];
+            for (size_t i = 1; i < conditions.size(); ++i) sql += " AND " + conditions[i];
+        }
+        
+        if (limitCount != -1) {
+            sql += " LIMIT " + std::to_string(limitCount);
+        }
+        return sql + ";";
+    }
+};
+
+class SQLQueryBuilder {
+private:
+    Query* query;
+public:
+    SQLQueryBuilder() { reset(); }
+    ~SQLQueryBuilder() { delete query; }
+
+    SQLQueryBuilder* reset() {
+        query = new Query();
+        return this;
+    }
+
+    SQLQueryBuilder* select(const std::string& table, const std::vector<std::string>& fields) {
+        query->table = table;
+        query->fields = fields;
+        return this;
+    }
+
+    SQLQueryBuilder* where(const std::string& condition) {
+        query->conditions.push_back(condition);
+        return this;
+    }
+
+    SQLQueryBuilder* limit(int count) {
+        query->limitCount = count;
+        return this;
+    }
+
+    Query getResult() {
+        Query result = *query;
+        reset();
+        return result;
+    }
+};
+
+int main() {
+    SQLQueryBuilder builder;
+    Query q = builder.select("products", {"name", "price"})
+                    ->where("price > 100")
+                    ->limit(5)
+                    ->getResult();
+    std::cout << q.getSQL() << "\\n";
+}`,
+    go: `package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+type Query struct {
+	table      string
+	fields     []string
+	conditions []string
+	limitCount int
+}
+
+func (q *Query) GetSQL() string {
+	selectClause := "*"
+	if len(q.fields) > 0 {
+		selectClause = strings.Join(q.fields, ", ")
+	}
+	sql := fmt.Sprintf("SELECT %s FROM %s", selectClause, q.table)
+
+	if len(q.conditions) > 0 {
+		sql += " WHERE " + strings.Join(q.conditions, " AND ")
+	}
+
+	if q.limitCount > 0 {
+		sql += fmt.Sprintf(" LIMIT %d", q.limitCount)
+	}
+
+	return sql + ";"
+}
+
+type SQLQueryBuilder struct {
+	query *Query
+}
+
+func NewSQLQueryBuilder() *SQLQueryBuilder {
+	b := &SQLQueryBuilder{}
+	b.Reset()
+	return b
+}
+
+func (b *SQLQueryBuilder) Reset() *SQLQueryBuilder {
+	b.query = &Query{}
+	return b
+}
+
+func (b *SQLQueryBuilder) Select(table string, fields []string) *SQLQueryBuilder {
+	b.query.table = table
+	b.query.fields = fields
+	return b
+}
+
+func (b *SQLQueryBuilder) Where(condition string) *SQLQueryBuilder {
+	b.query.conditions = append(b.query.conditions, condition)
+	return b
+}
+
+func (b *SQLQueryBuilder) Limit(count int) *SQLQueryBuilder {
+	b.query.limitCount = count
+	return b
+}
+
+func (b *SQLQueryBuilder) GetResult() Query {
+	res := *b.query
+	b.Reset()
+	return res
+}
+
+func main() {
+	builder := NewSQLQueryBuilder()
+	query := builder.Select("products", []string{"name", "price"}).
+		Where("price > 100").
+		Limit(5).
+		GetResult()
+
+	fmt.Println(query.GetSQL())
+}
+`
   },
 };
