@@ -44,12 +44,19 @@ Each pattern data file must include:
 1. `metadata` — id, name, type, difficulty, intent, relatedPatterns
 2. `structureDiagram` — nodes with manual SVG positions + edges
 3. `runtimeSequence` — actors + steps (each step needs `codeHighlight`)
-4. `codeExamples` — at minimum TypeScript; optionally Python, Java, Go
-5. `codeHighlight` on every step — referencing TypeScript code line numbers
+4. `codeExamples` — fully implemented in TypeScript, Python, Java, C++, and Go
+5. `codeHighlight` on every step — a map referencing line numbers for each of the 5 languages
 
 ## Adding a new pattern checklist
+
+**Crucial Reference Files:**
+Before starting a new pattern, ensure you review the following files:
+- `lib/patterns/types.ts` (for exact TypeScript interface definitions)
+- `lib/patterns/index.ts` (for understanding the pattern registry structure)
+- `lib/patterns/behavioral/observer.ts` (or any other completed pattern, to use as a structural template)
+
 1. Create `lib/patterns/[type]/[name].ts` exporting a `PatternDefinition`
-2. Register in `lib/patterns/registry.ts`
-3. Add `codeHighlight` to every step (count lines from line 1 of the TypeScript code string)
+2. Register in `lib/patterns/index.ts`
+3. Add `codeHighlight` to every step (map containing startLine and endLine for all 5 languages)
 4. Verify with `npm run build` (should generate static page at `/patterns/[type]/[name]`)
 5. Visual check: structure diagram, sequence diagram + auto-play, code highlight sync

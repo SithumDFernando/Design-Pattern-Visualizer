@@ -31,7 +31,7 @@
 - Border: 1px solid `var(--border)`, rounded 12px
 - `::before` pseudo-element: gradient border overlay (135deg teal-to-transparent)
   using `mask-composite: exclude` for the glow-border effect
-- Panel header (`.panel-header`): flex row with title + inline controls, bottom border
+- Panel header (`.panel-header`): flex row with title + inline controls, bottom border, `flex-wrap` for responsive mobile scaling
 
 ## View toggle (`.view-toggle`)
 - Container: `var(--bg-base)` background, rounded 8px, 3px padding, bordered
@@ -39,7 +39,7 @@
 - Active state: surface background + subtle box-shadow
 
 ## Step controls (`.step-controls`)
-- Container: elevated background, rounded 10px, bordered
+- Container: elevated background, rounded 10px, bordered, `flex-wrap` and centered content to prevent crowding on small screens
 - Icon buttons (`.step-btn`): 36×36px, rounded 8px, bordered
 - Hover: teal border + teal text + glow shadow
 - Play button (`.play-btn`): 40×40px, teal-tinted background
@@ -58,6 +58,7 @@
 - Header section: slightly lighter bg (`#222536`), class name in mono font
 - Methods section: smaller font, dimmed color
 - Active state: `border-color: #00d9b8`, `box-shadow: 0 0 12px rgba(0, 217, 184, 0.3)`
+- Responsive: SVG features `minWidth` to enforce horizontal scrolling over illegible squishing on mobile devices.
 
 ## SequenceDiagram style
 - First actor (subject/main): teal-tinted background (`#1a2d28`), teal border
@@ -67,6 +68,7 @@
 - Past steps: 0.6 opacity, muted colors
 - Future steps: 0.25 opacity, dim colors
 - Message labels: monospace font, centered on background rect with rounded corners
+- Responsive: SVG sets `minWidth` equal to the total calculated width to trigger horizontal overflow rather than unreadable scaling on narrow screens.
 
 ## Difficulty badges
 - 1 (easy): `bg-green-900/50 text-green-400 border-green-700`

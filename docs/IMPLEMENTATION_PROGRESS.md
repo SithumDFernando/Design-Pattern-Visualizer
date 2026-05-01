@@ -60,6 +60,17 @@ The Design Patterns Visualizer is a Next.js 16 application that provides interac
 - Upgraded StepControls to a media-player layout (Play/Pause, Skip, Speed)
 - Added `CircuitDecoration` SVG background animation
 
+### Phase 9.2: Multi-Language Integration ✅
+- Upgraded `codeExamples` to support 5 languages: TypeScript, Python, Java, C++, and Go
+- Updated `codeHighlight` in runtime steps to a language-mapped structure
+- Added a custom language selection dropdown to `CodeSandbox`
+- Persisted user language preference via `localStorage`
+
+### Phase 9.3: Responsiveness & Polish ✅
+- Scaled `SequenceDiagram` and `ClassDiagram` SVGs with `minWidth` thresholds to prevent squishing on narrow viewports
+- Added flex-wrapping to execution control buttons and panel headers
+- Implemented **Auto-scrolling** behaviors to both the code editor and sequence diagram to automatically center the active step
+
 ---
 
 ## Project Structure
@@ -172,4 +183,3 @@ design_pattern_visualizer/
 1. **Add remaining 14 patterns** - Create pattern data files following the established templates and ensure `codeHighlight` arrays are populated.
 2. **Add real Before/After data** - Replace the "Coming Soon" placeholder where appropriate (e.g. Adapter, Facade).
 3. **Add pattern search** - Enable filtering by name or type on the home page.
-4. **Mobile responsive** - Ensure two-column layout falls back gracefully on smaller screens.

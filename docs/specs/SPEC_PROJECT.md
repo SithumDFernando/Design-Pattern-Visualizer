@@ -4,7 +4,7 @@
 A standalone Next.js app that visualizes all 23 Gang-of-Four design patterns.
 Each pattern page has a **two-column split layout**:
 - **Left column (Architecture panel)**: toggleable views — Structure (class diagram) · Sequence · Before/After (coming soon)
-- **Right column (Code panel)**: language-tabbed syntax-highlighted code examples with line highlighting synced to sequence steps
+- **Right column (Code panel)**: language-tabbed syntax-highlighted code examples (TypeScript, Python, Java, C++, Go) with line highlighting synced to sequence steps
 
 Below both columns: related patterns footer.
 
@@ -28,6 +28,6 @@ Below both columns: related patterns footer.
 - No global state management libraries.
 
 ## Current implementation status
-- **9 of 23 patterns** implemented with full data (structure + sequence + code examples + codeHighlight)
+- **9 of 23 patterns** implemented with full data (structure + sequence + code examples (5 languages) + synchronized codeHighlight)
 - Implemented: Observer, Strategy, Command, Singleton, Builder, Factory Method, Abstract Factory, Adapter, Decorator
 - Remaining 14 patterns: show on home grid as placeholders (links to not-yet-created pages)

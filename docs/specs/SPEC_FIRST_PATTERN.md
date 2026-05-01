@@ -31,27 +31,27 @@ This validates the full pipeline: data schema → ClassDiagram → SequenceDiagr
 ## runtimeSequence steps (6 steps, with codeHighlight)
 1. client → subject: "subscribe(emailAlert)" — "Client registers EmailAlert as an observer"
    highlightNodes: [subject, emailAlert]
-   codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 }
+   codeHighlight: { typescript: { startLine: 6, endLine: 8 } }
 
 2. client → subject: "subscribe(smsAlert)" — "Client registers SMSAlert as an observer"
    highlightNodes: [subject, smsAlert]
-   codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 }
+   codeHighlight: { typescript: { startLine: 6, endLine: 8 } }
 
 3. client → subject: "setState(newData)" — "Client triggers a state change on the Subject"
    highlightNodes: [subject]
-   codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 }
+   codeHighlight: { typescript: { startLine: 14, endLine: 16 } }
 
 4. subject → emailAlert: "update()" — "Subject notifies EmailAlert — it runs update()"
    highlightNodes: [subject, emailAlert]
-   codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 }
+   codeHighlight: { typescript: { startLine: 14, endLine: 16 } }
 
 5. subject → smsAlert: "update()" — "Subject notifies SMSAlert — it runs update()"
    highlightNodes: [subject, smsAlert]
-   codeHighlight: { language: 'typescript', startLine: 29, endLine: 31 }
+   codeHighlight: { typescript: { startLine: 29, endLine: 31 } }
 
 6. emailAlert → emailAlert: "send()" — "EmailAlert reacts by sending an email internally"
    highlightNodes: [emailAlert]
-   codeHighlight: { language: 'typescript', startLine: 23, endLine: 25 }
+   codeHighlight: { typescript: { startLine: 23, endLine: 25 } }
 
 ## codeExamples (TypeScript)
 ````typescript

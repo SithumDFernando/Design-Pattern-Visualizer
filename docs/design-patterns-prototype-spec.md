@@ -2,7 +2,7 @@
 
 > **Scope:** Standalone prototype for all 23 Gang-of-Four design patterns.
 > Architecturally separate from the main algorithm visualization platform.
-> **Status:** Implementation in progress — Phase 1 & UI/UX Overhaul complete. 9 patterns implemented.
+> **Status:** Implementation in progress — UI/UX Overhaul, Multi-Language, and Responsiveness complete. 9 patterns implemented.
 
 ---
 
@@ -187,7 +187,9 @@ Panels utilize a custom `.cyber-panel` CSS class with masked gradient borders. A
 ### Phase 4 — Polish & QA (🚧 IN PROGRESS)
 - [x] Accessible SVG diagrams (`aria-label`, `role="img"`).
 - [x] Code highlight overlay syncs with sequence steps.
-- [ ] Responsive check for smaller screens.
+- [x] Responsive layout and scaling for smaller viewports.
+- [x] Multi-language support (TypeScript, Python, Java, C++, Go) with mapped code highlight overlays.
+- [x] Auto-scrolling synchronization for active states in CodeSandbox and SequenceDiagram.
 - [ ] Add real `beforeAfter` data for patterns (currently shows "Coming Soon" placeholder).
 
 ---

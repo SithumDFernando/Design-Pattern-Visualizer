@@ -31,6 +31,7 @@ type PatternDefinition = {
     typescript?: string
     python?: string
     java?: string
+    cpp?: string
     go?: string
   }
 }
@@ -61,10 +62,17 @@ type Actor = {
   role: string
 }
 
-type CodeHighlight = {
-  language: 'typescript' | 'python' | 'java' | 'go'
+type LineRange = {
   startLine: number    // 1-indexed line in codeExamples[language] string
   endLine: number      // inclusive
+}
+
+type CodeHighlight = {
+  typescript?: LineRange
+  python?: LineRange
+  java?: LineRange
+  cpp?: LineRange
+  go?: LineRange
 }
 
 type Step = {

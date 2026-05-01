@@ -81,6 +81,7 @@ interface SequenceDiagramProps {
 - Each step gets a unique SVG `<marker>` for proper per-step coloring
 - Self-referencing arrows: rendered as bezier curve loops with `markerEnd`
 - Message labels: monospace font, centered with background rect
+- **Auto-scrolling**: The container automatically scrolls so the active step arrow is vertically centered.
 - Accessibility: `role="img"` and `aria-label="Sequence Diagram"`
 
 ## StepControls (media-player style)
@@ -120,15 +121,15 @@ const {
 ```typescript
 interface CodeSandboxProps {
   codeExamples: CodeExamples
-  highlightLines?: { startLine: number; endLine: number }
-  activeLanguage?: string
+  codeHighlight?: CodeHighlight
 }
 ```
 - Uses `shiki` with theme `github-dark` for syntax highlighting
-- Language keys (`availableLanguages`) derived from `codeExamples` are memoized with `useMemo`
-- When `activeLanguage` is provided, auto-switches to that language tab
-- When `highlightLines` is provided, renders a `.code-highlight-overlay` div:
+- Auto-detects available languages from `codeExamples` keys, rendering a custom dropdown menu for language selection.
+- Remembers user's selected language using `localStorage`.
+- When `codeHighlight` provides a line range for the active language, renders a `.code-highlight-overlay` div:
   - Semi-transparent teal background + 3px left border
-  - Positioned via calculated offset: `top = padding + (startLine - 1) × lineHeight`
+  - Dynamic DOM sizing calculates exact `top` and `height` based on line elements.
   - Smooth CSS transition on `top` and `height` (0.3s ease)
+  - **Auto-scrolling**: Container automatically scrolls so the active highlighted code remains visible.
 - Line height constant: ~20.8px (13px font × 1.6 line-height)
