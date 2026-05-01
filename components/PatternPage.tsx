@@ -2,6 +2,7 @@
 
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
@@ -53,23 +54,14 @@ export function PatternPage({ pattern }: PatternPageProps) {
       {/* Tabs */}
       <Tabs defaultValue="structure" className="w-full">
         <TabsList className="bg-[#1a1d27] border border-[#2a2d3e]">
-          <TabsTrigger
-            value="structure"
-            className="data-[state=active]:text-[#00d9b8] data-[state=active]:border-b-2 data-[state=active]:border-[#00d9b8]"
-          >
+          <TabsTrigger value="structure">
             Structure
           </TabsTrigger>
-          <TabsTrigger
-            value="runtime"
-            className="data-[state=active]:text-[#00d9b8] data-[state=active]:border-b-2 data-[state=active]:border-[#00d9b8]"
-          >
+          <TabsTrigger value="runtime">
             Runtime Sequence
           </TabsTrigger>
           {pattern.beforeAfter && (
-            <TabsTrigger
-              value="beforeafter"
-              className="data-[state=active]:text-[#00d9b8] data-[state=active]:border-b-2 data-[state=active]:border-[#00d9b8]"
-            >
+            <TabsTrigger value="beforeafter">
               Before / After
             </TabsTrigger>
           )}
@@ -79,8 +71,8 @@ export function PatternPage({ pattern }: PatternPageProps) {
         <TabsContent value="structure" className="mt-4">
           <Card className="bg-[#1a1d27] border-[#2a2d3e]">
             <CardContent className="p-6">
-              <div className="flex gap-6">
-                <div className="flex-1 overflow-auto">
+              <div className="flex flex-col lg:flex-row gap-6">
+                <div className="flex-1 min-w-0 overflow-x-auto">
                   <ClassDiagram
                     nodes={pattern.structureDiagram.nodes}
                     edges={pattern.structureDiagram.edges}
@@ -88,7 +80,7 @@ export function PatternPage({ pattern }: PatternPageProps) {
                   />
                 </div>
                 {selectedNode && (
-                  <div className="w-64 p-4 bg-[#222536] rounded-lg border border-[#2a2d3e]">
+                  <div className="w-full lg:w-64 flex-shrink-0 p-4 bg-[#222536] rounded-lg border border-[#2a2d3e]">
                     <h3 className="font-semibold text-[#e2e8f0] mb-2">{selectedNode.label}</h3>
                     <p className="text-sm text-[#8892a4] mb-3">«{selectedNode.role}»</p>
                     <div className="space-y-2">
@@ -126,45 +118,45 @@ export function PatternPage({ pattern }: PatternPageProps) {
         <TabsContent value="runtime" className="mt-4">
           <Card className="bg-[#1a1d27] border-[#2a2d3e]">
             <CardContent className="p-6">
-              <div className="flex gap-6">
-                <div className="flex-1 overflow-auto">
+              <div className="flex flex-col lg:flex-row gap-6">
+                <div className="flex-1 min-w-0 overflow-x-auto">
                   <ClassDiagram
                     nodes={pattern.structureDiagram.nodes}
                     edges={pattern.structureDiagram.edges}
                     activeNodeIds={currentStepData?.highlightNodes || []}
                   />
                 </div>
-                <div className="w-80 space-y-4">
+                <div className="w-full lg:w-80 flex-shrink-0 space-y-4">
                   <SequenceDiagram
                     actors={pattern.runtimeSequence.actors}
                     steps={pattern.runtimeSequence.steps}
                     currentStep={currentStep}
                   />
                   {/* Step Controls */}
-                  <div className="flex items-center justify-between p-4 bg-[#222536] rounded-lg">
+                  <div className="flex items-center justify-between gap-2 p-4 bg-[#222536] rounded-lg flex-wrap">
                     <Button
                       variant="outline"
                       onClick={prev}
                       disabled={!canPrev}
-                      className="border-[#2a2d3e] text-[#e2e8f0] hover:bg-[#2a2d3e]"
+                      className="border-[#2a2d3e] text-[#e2e8f0] hover:bg-[#2a2d3e] disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       Previous
                     </Button>
-                    <span className="text-[#8892a4]">
+                    <span className="text-[#8892a4] text-sm">
                       Step {currentStep + 1} of {total}
                     </span>
                     <Button
                       variant="outline"
                       onClick={next}
                       disabled={!canNext}
-                      className="border-[#2a2d3e] text-[#e2e8f0] hover:bg-[#2a2d3e]"
+                      className="border-[#2a2d3e] text-[#e2e8f0] hover:bg-[#2a2d3e] disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       Next
                     </Button>
                   </div>
                   {currentStepData && (
-                    <div className="p-4 bg-[#1a2d28] rounded-lg border border-[#00d9b8]/30">
-                      <p className="text-[#00d9b8] font-medium">{currentStepData.explanation}</p>
+                    <div className="p-4 bg-[#00d9b8]/10 rounded-lg border border-[#00d9b8]">
+                      <p className="text-[#e2e8f0] font-medium">{currentStepData.explanation}</p>
                     </div>
                   )}
                 </div>
@@ -176,7 +168,7 @@ export function PatternPage({ pattern }: PatternPageProps) {
         {/* Before/After Tab */}
         {pattern.beforeAfter && (
           <TabsContent value="beforeafter" className="mt-4">
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-[#1a1d27] border-[#2a2d3e]">
                 <CardContent className="p-6">
                   <h3 className="text-lg font-semibold text-[#e2e8f0] mb-4">Before</h3>
@@ -211,16 +203,22 @@ export function PatternPage({ pattern }: PatternPageProps) {
       {/* Related Patterns */}
       {pattern.metadata.relatedPatterns.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-xl font-semibold text-[#e2e8f0]">Related Patterns</h2>
+          <h2 className="text-lg font-semibold text-[#e2e8f0] flex items-center gap-2">
+            <span className="w-1 h-1 rounded-full bg-[#00d9b8]"></span>
+            Related Patterns
+          </h2>
           <div className="flex gap-2 flex-wrap">
             {pattern.metadata.relatedPatterns.map((relatedId) => (
-              <Badge
+              <Link
                 key={relatedId}
-                variant="outline"
-                className="border-[#2a2d3e] text-[#8892a4] hover:text-[#00d9b8] hover:border-[#00d9b8] cursor-pointer"
+                href={`/patterns/${pattern.metadata.type}/${relatedId}`}
               >
-                {relatedId}
-              </Badge>
+                <Badge
+                  className="cursor-pointer hover:bg-[#00d9b8] hover:text-[#0f1117] transition-colors"
+                >
+                  {relatedId}
+                </Badge>
+              </Link>
             ))}
           </div>
         </div>

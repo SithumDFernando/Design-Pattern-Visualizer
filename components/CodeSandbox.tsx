@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { codeToHtml } from 'shiki';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { CodeExamples } from '@/lib/patterns/types';
@@ -36,7 +36,7 @@ export function CodeSandbox({ codeExamples }: CodeSandboxProps) {
   });
   const [isLoading, setIsLoading] = useState(true);
 
-  const availableLanguages = Object.keys(codeExamples) as Language[];
+  const availableLanguages = useMemo(() => Object.keys(codeExamples) as Language[], [codeExamples]);
 
   useEffect(() => {
     async function highlightCode() {

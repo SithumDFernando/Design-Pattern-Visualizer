@@ -88,8 +88,7 @@ export function SequenceDiagram({
           fill="none"
           stroke={strokeColor}
           strokeWidth={strokeWidth}
-          markerEnd={fromIdx !== toIdx ? 'url(#seq-arrow)' : undefined}
-          markerStart={fromIdx > toIdx && fromIdx !== toIdx ? 'url(#seq-arrow-start)' : undefined}
+          markerEnd="url(#seq-arrow)"
         />
         {/* Message label */}
         <rect
@@ -132,6 +131,8 @@ export function SequenceDiagram({
       height={totalHeight}
       viewBox={`0 0 ${totalWidth + 80} ${totalHeight}`}
       className="overflow-visible"
+      role="img"
+      aria-label="Sequence Diagram"
     >
       <defs>
         <marker

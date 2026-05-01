@@ -12,10 +12,13 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return patternSlugs.map((slug) => ({
-    type: 'behavioral',
-    slug,
-  }));
+  return patternSlugs.map((slug) => {
+    const pattern = getPattern(slug);
+    return {
+      type: pattern?.metadata.type || 'behavioral',
+      slug,
+    };
+  });
 }
 
 export async function generateMetadata({ params }: PageProps) {

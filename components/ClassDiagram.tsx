@@ -61,7 +61,7 @@ export function ClassDiagram({
         pathD = `M ${fromX} ${fromY} Q ${midX} ${fromY} ${toX} ${toY}`;
         break;
       case 'uses':
-        markerEnd = 'url(#arrow)';
+        markerEnd = 'url(#uses)';
         pathD = `M ${fromX} ${fromY} L ${toX} ${toY}`;
         break;
       case 'creates':
@@ -215,6 +215,8 @@ export function ClassDiagram({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       className="overflow-visible"
+      role="img"
+      aria-label="Class Diagram"
     >
       <defs>
         {/* Arrow marker */}
@@ -239,6 +241,17 @@ export function ClassDiagram({
           orient="auto"
         >
           <path d="M0,0 L0,12 L12,6 z" fill="none" stroke="#2a2d3e" strokeWidth={1.5} />
+        </marker>
+        {/* Uses marker (open arrowhead) */}
+        <marker
+          id="uses"
+          markerWidth={10}
+          markerHeight={10}
+          refX={8}
+          refY={3}
+          orient="auto"
+        >
+          <path d="M0,0 L0,6 L8,3 z" fill="none" stroke="#2a2d3e" strokeWidth={1.5} />
         </marker>
         {/* Implements marker (hollow triangle, dashed) */}
         <marker
