@@ -76,7 +76,7 @@ export const iteratorPattern: PatternDefinition = {
         message: 'createIterator()',
         explanation: 'Client requests an iterator for the collection.',
         highlightNodes: ['client', 'concrete-coll'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":2,"endLine":3},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":13,"endLine":50},"python":{"startLine":4,"endLine":20},"java":{"startLine":38,"endLine":64},"cpp":{"startLine":22,"endLine":31},"go":{"startLine":1,"endLine":1}}
       },
       {
         id: '2',
@@ -85,7 +85,7 @@ export const iteratorPattern: PatternDefinition = {
         message: 'return new Iterator(this)',
         explanation: 'Collection instantiates a new Iterator, passing itself as a reference.',
         highlightNodes: ['concrete-coll', 'concrete-iter'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":28,"endLine":29},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":1},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":67,"endLine":69},"python":{"startLine":28,"endLine":29},"java":{"startLine":29,"endLine":31},"cpp":{"startLine":34,"endLine":36},"go":{"startLine":1,"endLine":1}}
       },
       {
         id: '3',
@@ -94,7 +94,7 @@ export const iteratorPattern: PatternDefinition = {
         message: 'hasMore()',
         explanation: 'Client loop asks the iterator if there are more elements.',
         highlightNodes: ['client', 'concrete-iter'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":13,"endLine":19},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":2,"endLine":3},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":44,"endLine":49},"python":{"startLine":13,"endLine":19},"java":{"startLine":48,"endLine":50},"cpp":{"startLine":43,"endLine":45},"go":{"startLine":1,"endLine":1}}
       },
       {
         id: '4',
@@ -103,7 +103,7 @@ export const iteratorPattern: PatternDefinition = {
         message: 'return true',
         explanation: 'Iterator checks its internal position against the collection size.',
         highlightNodes: ['concrete-iter'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":13,"endLine":19},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":1},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":44,"endLine":49},"python":{"startLine":13,"endLine":19},"java":{"startLine":48,"endLine":50},"cpp":{"startLine":43,"endLine":45},"go":{"startLine":1,"endLine":1}}
       },
       {
         id: '5',
@@ -112,7 +112,7 @@ export const iteratorPattern: PatternDefinition = {
         message: 'getNext()',
         explanation: 'Client fetches the next element from the iterator.',
         highlightNodes: ['client', 'concrete-iter'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":13,"endLine":19},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":0,"endLine":0},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":51,"endLine":56},"python":{"startLine":13,"endLine":19},"java":{"startLine":58,"endLine":63},"cpp":{"startLine":0,"endLine":0},"go":{"startLine":1,"endLine":1}}
       },
       {
         id: '6',
@@ -121,7 +121,7 @@ export const iteratorPattern: PatternDefinition = {
         message: 'return element',
         explanation: 'Iterator retrieves the item, increments its position, and returns the item.',
         highlightNodes: ['concrete-iter', 'concrete-coll'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":13,"endLine":19},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":1},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":51,"endLine":56},"python":{"startLine":13,"endLine":19},"java":{"startLine":58,"endLine":63},"cpp":{"startLine":30,"endLine":33},"go":{"startLine":1,"endLine":1}}
       },
     ],
   },

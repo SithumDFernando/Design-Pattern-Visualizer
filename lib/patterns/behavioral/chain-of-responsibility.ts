@@ -76,7 +76,7 @@ export const chainOfResponsibilityPattern: PatternDefinition = {
         message: 'setNext()',
         explanation: 'Client links the handlers together: Monkey -> Squirrel -> Dog.',
         highlightNodes: ['client', 'base-handler'],
-        codeHighlight: {"typescript":{"startLine":4,"endLine":4},"python":{"startLine":4,"endLine":4},"java":{"startLine":4,"endLine":4},"cpp":{"startLine":4,"endLine":6},"go":{"startLine":63,"endLine":64}}
+        codeHighlight: {"typescript":{"startLine":4,"endLine":4},"python":{"startLine":4,"endLine":4},"java":{"startLine":4,"endLine":4},"cpp":{"startLine":17,"endLine":20},"go":{"startLine":63,"endLine":64}}
       },
       {
         id: '2',
@@ -85,7 +85,7 @@ export const chainOfResponsibilityPattern: PatternDefinition = {
         message: 'handle("Nut")',
         explanation: 'Client sends a "Nut" request to the first handler in the chain.',
         highlightNodes: ['client', 'concrete-1'],
-        codeHighlight: {"typescript":{"startLine":4,"endLine":4},"python":{"startLine":4,"endLine":4},"java":{"startLine":4,"endLine":4},"cpp":{"startLine":5,"endLine":6},"go":{"startLine":4,"endLine":4}}
+        codeHighlight: {"typescript":{"startLine":4,"endLine":4},"python":{"startLine":4,"endLine":4},"java":{"startLine":4,"endLine":4},"cpp":{"startLine":22,"endLine":27},"go":{"startLine":4,"endLine":4}}
       },
       {
         id: '3',

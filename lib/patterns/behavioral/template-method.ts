@@ -60,7 +60,7 @@ export const templateMethodPattern: PatternDefinition = {
         message: 'templateMethod()',
         explanation: 'Client invokes the template method on a subclass instance.',
         highlightNodes: ['client', 'abstract'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":9,"endLine":12},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":2,"endLine":10},"python":{"startLine":4,"endLine":12},"java":{"startLine":2,"endLine":10},"cpp":{"startLine":9,"endLine":12},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '2',
@@ -69,7 +69,7 @@ export const templateMethodPattern: PatternDefinition = {
         message: 'baseOperation1()',
         explanation: 'The template method executes a default step defined in the base class.',
         highlightNodes: ['abstract'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":13,"endLine":14},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":1,"endLine":12},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":12,"endLine":14},"python":{"startLine":13,"endLine":14},"java":{"startLine":12,"endLine":14},"cpp":{"startLine":15,"endLine":17},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '3',
@@ -78,7 +78,7 @@ export const templateMethodPattern: PatternDefinition = {
         message: 'requiredOperations1()',
         explanation: 'The template method calls an abstract step that MUST be implemented by subclasses.',
         highlightNodes: ['abstract', 'concrete2'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":1,"endLine":12},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":24,"endLine":27},"python":{"startLine":23,"endLine":24},"java":{"startLine":24,"endLine":27},"cpp":{"startLine":32,"endLine":34},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '4',
@@ -96,7 +96,7 @@ export const templateMethodPattern: PatternDefinition = {
         message: 'hook1()',
         explanation: 'The template method calls an optional hook with an empty default implementation.',
         highlightNodes: ['abstract', 'concrete2'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":1,"endLine":12},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":27,"endLine":27},"python":{"startLine":28,"endLine":28},"java":{"startLine":27,"endLine":27},"cpp":{"startLine":48,"endLine":50},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '6',
@@ -105,7 +105,7 @@ export const templateMethodPattern: PatternDefinition = {
         message: 'return',
         explanation: 'ConcreteClass2 overrode the hook, so its custom implementation runs.',
         highlightNodes: ['concrete2'],
-        codeHighlight: {"typescript":{"startLine":50,"endLine":52},"python":{"startLine":45,"endLine":46},"java":{"startLine":58,"endLine":61},"cpp":{"startLine":47,"endLine":49},"go":{"startLine":67,"endLine":69}}
+        codeHighlight: {"typescript":{"startLine":50,"endLine":52},"python":{"startLine":45,"endLine":46},"java":{"startLine":2,"endLine":10},"cpp":{"startLine":47,"endLine":49},"go":{"startLine":67,"endLine":69}}
       },
     ],
   },

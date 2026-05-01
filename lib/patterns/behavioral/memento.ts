@@ -68,7 +68,7 @@ export const mementoPattern: PatternDefinition = {
         message: 'backup()',
         explanation: 'Caretaker decides to save the current state of the Originator.',
         highlightNodes: ['caretaker'],
-        codeHighlight: {"typescript":{"startLine":2,"endLine":3},"python":{"startLine":2,"endLine":2},"java":{"startLine":2,"endLine":3},"cpp":{"startLine":8,"endLine":10},"go":{"startLine":65,"endLine":65}}
+        codeHighlight: {"typescript":{"startLine":2,"endLine":3},"python":{"startLine":2,"endLine":2},"java":{"startLine":2,"endLine":3},"cpp":{"startLine":59,"endLine":62},"go":{"startLine":65,"endLine":65}}
       },
       {
         id: '2',
@@ -77,7 +77,7 @@ export const mementoPattern: PatternDefinition = {
         message: 'save()',
         explanation: 'Caretaker calls save() on the Originator without knowing its internal state structure.',
         highlightNodes: ['caretaker', 'originator'],
-        codeHighlight: {"typescript":{"startLine":2,"endLine":3},"python":{"startLine":2,"endLine":2},"java":{"startLine":2,"endLine":3},"cpp":{"startLine":7,"endLine":10},"go":{"startLine":4,"endLine":6}}
+        codeHighlight: {"typescript":{"startLine":2,"endLine":3},"python":{"startLine":2,"endLine":2},"java":{"startLine":2,"endLine":3},"cpp":{"startLine":41,"endLine":43},"go":{"startLine":4,"endLine":6}}
       },
       {
         id: '3',
@@ -95,7 +95,7 @@ export const mementoPattern: PatternDefinition = {
         message: 'undo()',
         explanation: 'Later, Caretaker decides to rollback the state.',
         highlightNodes: ['caretaker'],
-        codeHighlight: {"typescript":{"startLine":3,"endLine":3},"python":{"startLine":74,"endLine":74},"java":{"startLine":3,"endLine":3},"cpp":{"startLine":10,"endLine":10},"go":{"startLine":6,"endLine":6}}
+        codeHighlight: {"typescript":{"startLine":3,"endLine":3},"python":{"startLine":74,"endLine":74},"java":{"startLine":3,"endLine":3},"cpp":{"startLine":63,"endLine":70},"go":{"startLine":6,"endLine":6}}
       },
       {
         id: '5',
@@ -104,7 +104,7 @@ export const mementoPattern: PatternDefinition = {
         message: 'restore(memento)',
         explanation: 'Caretaker passes the snapshot back to the Originator.',
         highlightNodes: ['caretaker', 'originator'],
-        codeHighlight: {"typescript":{"startLine":2,"endLine":3},"python":{"startLine":2,"endLine":2},"java":{"startLine":2,"endLine":3},"cpp":{"startLine":8,"endLine":10},"go":{"startLine":5,"endLine":6}}
+        codeHighlight: {"typescript":{"startLine":2,"endLine":3},"python":{"startLine":2,"endLine":2},"java":{"startLine":2,"endLine":3},"cpp":{"startLine":44,"endLine":47},"go":{"startLine":5,"endLine":6}}
       },
       {
         id: '6',

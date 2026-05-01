@@ -147,11 +147,24 @@ export function CodeSandbox({ codeExamples, codeHighlight }: CodeSandboxProps) {
 
         setHighlightStyle({ top, height });
 
-        // Auto-scroll logic: scroll the container so the highlight is visible
-        codeContainerRef.current.scrollTo({
-          top: Math.max(0, top - 60), // Scroll to slightly above the highlight
-          behavior: 'smooth'
-        });
+        // Auto-scroll logic: scroll the container so the highlight is centered if out of view
+        const container = codeContainerRef.current;
+        const currentScrollTop = container.scrollTop;
+        const containerHeight = container.clientHeight;
+        
+        // The highlight's position relative to the current visible viewport of the container
+        const highlightViewportTop = top - currentScrollTop;
+        const highlightViewportBottom = highlightViewportTop + height;
+
+        // Check if out of view (allowing a 40px margin)
+        const isOutOfView = highlightViewportTop < 40 || highlightViewportBottom > containerHeight - 40;
+
+        if (isOutOfView) {
+          container.scrollTo({
+            top: Math.max(0, top - containerHeight / 2 + height / 2),
+            behavior: 'smooth'
+          });
+        }
       }
     }, 50);
 

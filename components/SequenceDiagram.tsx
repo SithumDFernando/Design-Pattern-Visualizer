@@ -25,15 +25,15 @@ export function SequenceDiagram({
   const totalHeight = headerHeight + steps.length * stepHeight + 40;
   
   const svgRef = useRef<SVGSVGElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const getStepY = (index: number) => {
     return headerHeight + 10 + index * stepHeight;
   };
 
   useEffect(() => {
-    if (!scrollContainerRef.current) return;
-    const scrollContainer = scrollContainerRef.current;
+    if (!svgRef.current) return;
+    const scrollContainer = svgRef.current.closest('.overflow-y-auto');
+    if (!scrollContainer) return;
 
     // Small delay to ensure render is complete
     const timer = setTimeout(() => {

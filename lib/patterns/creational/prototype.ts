@@ -84,7 +84,7 @@ export const prototypePattern: PatternDefinition = {
         message: 'new Circle(this.x, this.y, this.color)',
         explanation: 'The Circle prototype implements clone() by instantiating a new Circle and copying its own field values.',
         highlightNodes: ['concrete-prototype-1'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":19,"endLine":21},"java":{"startLine":30,"endLine":33},"cpp":{"startLine":1,"endLine":1},"go":{"startLine":1,"endLine":1}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":19,"endLine":21},"java":{"startLine":30,"endLine":33},"cpp":{"startLine":18,"endLine":21},"go":{"startLine":1,"endLine":1}}
       },
       {
         id: '4',

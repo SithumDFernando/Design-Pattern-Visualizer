@@ -77,7 +77,7 @@ export const interpreterPattern: PatternDefinition = {
         message: 'interpret(context)',
         explanation: 'Client initiates interpretation by calling interpret() on the root expression of the AST.',
         highlightNodes: ['client', 'non-terminal'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":2},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":15,"endLine":17},"java":{"startLine":28,"endLine":30},"cpp":{"startLine":28,"endLine":30},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '2',
@@ -86,7 +86,7 @@ export const interpreterPattern: PatternDefinition = {
         message: 'interpret(context)',
         explanation: 'The AddExpression delegates interpretation to its left child (VarExpression).',
         highlightNodes: ['non-terminal', 'terminal'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":38,"endLine":39},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":2},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":38,"endLine":39},"java":{"startLine":28,"endLine":30},"cpp":{"startLine":28,"endLine":30},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '3',
@@ -104,7 +104,7 @@ export const interpreterPattern: PatternDefinition = {
         message: 'return 10',
         explanation: 'Context returns the value mapped to variable "x".',
         highlightNodes: ['context'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":10,"endLine":11},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":2},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":10,"endLine":11},"java":{"startLine":28,"endLine":30},"cpp":{"startLine":28,"endLine":30},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '5',
@@ -113,7 +113,7 @@ export const interpreterPattern: PatternDefinition = {
         message: 'return 10',
         explanation: 'VarExpression returns the resolved integer back up the AST to the AddExpression.',
         highlightNodes: ['terminal', 'non-terminal'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":38,"endLine":39},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":1,"endLine":2},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":38,"endLine":39},"java":{"startLine":28,"endLine":30},"cpp":{"startLine":28,"endLine":30},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '6',
@@ -122,7 +122,7 @@ export const interpreterPattern: PatternDefinition = {
         message: 'return combined result',
         explanation: 'AddExpression evaluates its right branch, sums the results, and returns the final value to the Client.',
         highlightNodes: ['non-terminal', 'client'],
-        codeHighlight: {"typescript":{"startLine":0,"endLine":0},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":0,"endLine":0},"go":{"startLine":0,"endLine":0}}
+        codeHighlight: {"typescript":{"startLine":0,"endLine":0},"python":{"startLine":15,"endLine":17},"java":{"startLine":28,"endLine":30},"cpp":{"startLine":0,"endLine":0},"go":{"startLine":0,"endLine":0}}
       },
     ],
   },

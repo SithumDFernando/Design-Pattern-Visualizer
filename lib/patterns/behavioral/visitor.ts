@@ -55,6 +55,7 @@ export const visitorPattern: PatternDefinition = {
         id: 'client',
         label: 'Client',
         role: 'client',
+        methods: [],
         x: 280,
         y: -20,
       },
@@ -82,7 +83,7 @@ export const visitorPattern: PatternDefinition = {
         message: 'accept(visitor1)',
         explanation: 'Client iterates over elements and passes the visitor to ElementA.',
         highlightNodes: ['client', 'concrete-a'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":5,"endLine":8},"go":{"startLine":53,"endLine":55}}
+        codeHighlight: {"typescript":{"startLine":6,"endLine":8},"python":{"startLine":18,"endLine":20},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":5,"endLine":8},"go":{"startLine":53,"endLine":55}}
       },
       {
         id: '2',
@@ -91,7 +92,7 @@ export const visitorPattern: PatternDefinition = {
         message: 'visitElementA(this)',
         explanation: 'ElementA performs Double Dispatch by calling the visitor method corresponding to its exact class.',
         highlightNodes: ['concrete-a', 'concrete-visitor'],
-        codeHighlight: {"typescript":{"startLine":6,"endLine":8},"python":{"startLine":1,"endLine":1},"java":{"startLine":14,"endLine":17},"cpp":{"startLine":22,"endLine":24},"go":{"startLine":16,"endLine":18}}
+        codeHighlight: {"typescript":{"startLine":6,"endLine":8},"python":{"startLine":25,"endLine":27},"java":{"startLine":14,"endLine":17},"cpp":{"startLine":22,"endLine":24},"go":{"startLine":16,"endLine":18}}
       },
       {
         id: '3',
@@ -109,7 +110,7 @@ export const visitorPattern: PatternDefinition = {
         message: 'accept(visitor1)',
         explanation: 'Client continues iteration, passing the same visitor to ElementB.',
         highlightNodes: ['client', 'concrete-b'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":5,"endLine":8},"go":{"startLine":53,"endLine":55}}
+        codeHighlight: {"typescript":{"startLine":6,"endLine":7},"python":{"startLine":18,"endLine":20},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":5,"endLine":8},"go":{"startLine":53,"endLine":55}}
       },
       {
         id: '5',
@@ -118,7 +119,7 @@ export const visitorPattern: PatternDefinition = {
         message: 'visitElementB(this)',
         explanation: 'ElementB performs Double Dispatch calling visitElementB().',
         highlightNodes: ['concrete-b', 'concrete-visitor'],
-        codeHighlight: {"typescript":{"startLine":16,"endLine":18},"python":{"startLine":1,"endLine":1},"java":{"startLine":24,"endLine":27},"cpp":{"startLine":31,"endLine":33},"go":{"startLine":25,"endLine":27}}
+        codeHighlight: {"typescript":{"startLine":16,"endLine":18},"python":{"startLine":29,"endLine":31},"java":{"startLine":24,"endLine":27},"cpp":{"startLine":31,"endLine":33},"go":{"startLine":25,"endLine":27}}
       },
       {
         id: '6',

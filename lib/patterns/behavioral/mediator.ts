@@ -79,7 +79,7 @@ export const mediatorPattern: PatternDefinition = {
         message: 'doA()',
         explanation: 'Client invokes an action on Component1.',
         highlightNodes: ['client', 'comp1'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":2},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":8,"endLine":8},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":37,"endLine":40},"python":{"startLine":21,"endLine":24},"java":{"startLine":13,"endLine":16},"cpp":{"startLine":23,"endLine":26},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '2',
@@ -97,7 +97,7 @@ export const mediatorPattern: PatternDefinition = {
         message: 'notify(this, "A")',
         explanation: 'Component1 informs the Mediator that event "A" has occurred.',
         highlightNodes: ['comp1', 'concrete-mediator'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":2},"python":{"startLine":21,"endLine":24},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":2,"endLine":10},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":16,"endLine":26},"python":{"startLine":21,"endLine":24},"java":{"startLine":46,"endLine":56},"cpp":{"startLine":54,"endLine":64},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '4',
@@ -115,7 +115,7 @@ export const mediatorPattern: PatternDefinition = {
         message: 'doC()',
         explanation: 'Mediator directs Component2 to execute doC() in response to event "A".',
         highlightNodes: ['concrete-mediator', 'comp2'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":2},"python":{"startLine":45,"endLine":47},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":6,"endLine":10},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":49,"endLine":52},"python":{"startLine":45,"endLine":47},"java":{"startLine":24,"endLine":27},"cpp":{"startLine":35,"endLine":38},"go":{"startLine":1,"endLine":2}}
       },
       {
         id: '6',
@@ -124,7 +124,7 @@ export const mediatorPattern: PatternDefinition = {
         message: 'execute logic',
         explanation: 'Component2 performs its business logic, oblivious to the fact that Component1 triggered it.',
         highlightNodes: ['comp2'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":2},"python":{"startLine":31,"endLine":34},"java":{"startLine":1,"endLine":2},"cpp":{"startLine":3,"endLine":10},"go":{"startLine":1,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":49,"endLine":52},"python":{"startLine":31,"endLine":34},"java":{"startLine":24,"endLine":27},"cpp":{"startLine":35,"endLine":38},"go":{"startLine":1,"endLine":2}}
       },
     ],
   },

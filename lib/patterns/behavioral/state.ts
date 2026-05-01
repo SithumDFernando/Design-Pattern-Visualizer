@@ -76,7 +76,7 @@ export const statePattern: PatternDefinition = {
         message: 'request1()',
         explanation: 'Client invokes a request on the Context object.',
         highlightNodes: ['client', 'context'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":8,"endLine":8},"go":{"startLine":2,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":14,"endLine":16},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":8,"endLine":8},"go":{"startLine":2,"endLine":2}}
       },
       {
         id: '2',
@@ -94,7 +94,7 @@ export const statePattern: PatternDefinition = {
         message: 'transitionTo(StateB)',
         explanation: 'StateA handles the request and determines the context must transition to StateB.',
         highlightNodes: ['concrete-state-a', 'context'],
-        codeHighlight: {"typescript":{"startLine":0,"endLine":0},"python":{"startLine":28,"endLine":31},"java":{"startLine":0,"endLine":0},"cpp":{"startLine":3,"endLine":3},"go":{"startLine":2,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":0,"endLine":0},"python":{"startLine":9,"endLine":13},"java":{"startLine":0,"endLine":0},"cpp":{"startLine":3,"endLine":3},"go":{"startLine":2,"endLine":2}}
       },
       {
         id: '4',
@@ -103,7 +103,7 @@ export const statePattern: PatternDefinition = {
         message: 'request2()',
         explanation: 'Client invokes a different request on the Context later.',
         highlightNodes: ['client', 'context'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":8,"endLine":8},"go":{"startLine":2,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":17,"endLine":19},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":8,"endLine":8},"go":{"startLine":2,"endLine":2}}
       },
       {
         id: '5',

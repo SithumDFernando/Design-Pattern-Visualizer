@@ -74,7 +74,7 @@ export const bridgePattern: PatternDefinition = {
         message: 'new Tv()',
         explanation: 'Client initializes a concrete implementor (TV).',
         highlightNodes: ['client', 'concrete-impl-1'],
-        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":1,"endLine":1},"java":{"startLine":1,"endLine":1},"cpp":{"startLine":7,"endLine":7},"go":{"startLine":2,"endLine":2}}
+        codeHighlight: {"typescript":{"startLine":1,"endLine":1},"python":{"startLine":32,"endLine":50},"java":{"startLine":32,"endLine":57},"cpp":{"startLine":29,"endLine":54},"go":{"startLine":2,"endLine":2}}
       },
       {
         id: '2',
