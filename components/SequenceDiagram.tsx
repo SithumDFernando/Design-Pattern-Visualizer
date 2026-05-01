@@ -25,11 +25,15 @@ export function SequenceDiagram({
   const totalHeight = headerHeight + steps.length * stepHeight + 40;
   
   const svgRef = useRef<SVGSVGElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const getStepY = (index: number) => {
+    return headerHeight + 10 + index * stepHeight;
+  };
 
   useEffect(() => {
-    if (!svgRef.current) return;
-    const scrollContainer = svgRef.current.closest('.overflow-y-auto');
-    if (!scrollContainer) return;
+    if (!scrollContainerRef.current) return;
+    const scrollContainer = scrollContainerRef.current;
 
     // Small delay to ensure render is complete
     const timer = setTimeout(() => {
@@ -37,7 +41,7 @@ export function SequenceDiagram({
       // Center the active step vertically in the scroll container
       scrollContainer.scrollTo({
         top: Math.max(0, stepY - scrollContainer.clientHeight / 2 + 50),
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     }, 50);
 
@@ -48,9 +52,6 @@ export function SequenceDiagram({
     return sidePadding + index * (actorWidth + actorGap);
   };
 
-  const getStepY = (index: number) => {
-    return headerHeight + 10 + index * stepHeight;
-  };
 
   // Color the first actor differently (Subject/main role)
   const getActorColor = (index: number) => {

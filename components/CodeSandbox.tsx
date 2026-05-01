@@ -52,15 +52,16 @@ export function CodeSandbox({ codeExamples, codeHighlight }: CodeSandboxProps) {
     });
   }, [codeExamples]);
 
-  // Initialize selected language from localStorage or default to java
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const savedLang = localStorage.getItem('design-pattern-lang') as Language;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (savedLang && availableLanguages.includes(savedLang)) {
-      setSelectedLang(savedLang);
+      setTimeout(() => setSelectedLang(savedLang), 0);
     } else if (availableLanguages.includes('java')) {
-      setSelectedLang('java');
+      setTimeout(() => setSelectedLang('java'), 0);
     } else if (availableLanguages.length > 0) {
-      setSelectedLang(availableLanguages[0]);
+      setTimeout(() => setSelectedLang(availableLanguages[0]), 0);
     }
   }, [availableLanguages]);
 

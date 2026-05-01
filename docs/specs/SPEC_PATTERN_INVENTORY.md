@@ -4,40 +4,40 @@
 - ✅ Complete: full data (structure + sequence + code examples + codeHighlight)
 - 🚧 Pending: not yet implemented
 
-## Behavioral Patterns (3/11)
+## Behavioral Patterns (11/11)
 | Pattern | File | Status |
 |---|---|---|
 | Observer | `lib/patterns/behavioral/observer.ts` | ✅ |
 | Strategy | `lib/patterns/behavioral/strategy.ts` | ✅ |
 | Command | `lib/patterns/behavioral/command.ts` | ✅ |
-| Chain of Responsibility | — | 🚧 |
-| Iterator | — | 🚧 |
-| Mediator | — | 🚧 |
-| Memento | — | 🚧 |
-| State | — | 🚧 |
-| Template Method | — | 🚧 |
-| Visitor | — | 🚧 |
-| Interpreter | — | 🚧 |
+| Chain of Responsibility | `lib/patterns/behavioral/chain-of-responsibility.ts` | ✅ |
+| Iterator | `lib/patterns/behavioral/iterator.ts` | ✅ |
+| Mediator | `lib/patterns/behavioral/mediator.ts` | ✅ |
+| Memento | `lib/patterns/behavioral/memento.ts` | ✅ |
+| State | `lib/patterns/behavioral/state.ts` | ✅ |
+| Template Method | `lib/patterns/behavioral/template-method.ts` | ✅ |
+| Visitor | `lib/patterns/behavioral/visitor.ts` | ✅ |
+| Interpreter | `lib/patterns/behavioral/interpreter.ts` | ✅ |
 
-## Creational Patterns (4/5)
+## Creational Patterns (5/5)
 | Pattern | File | Status |
 |---|---|---|
 | Singleton | `lib/patterns/creational/singleton.ts` | ✅ |
 | Builder | `lib/patterns/creational/builder.ts` | ✅ |
 | Factory Method | `lib/patterns/creational/factory.ts` | ✅ |
 | Abstract Factory | `lib/patterns/creational/abstract-factory.ts` | ✅ |
-| Prototype | — | 🚧 |
+| Prototype | `lib/patterns/creational/prototype.ts` | ✅ |
 
-## Structural Patterns (2/7)
+## Structural Patterns (7/7)
 | Pattern | File | Status |
 |---|---|---|
 | Adapter | `lib/patterns/structural/adapter.ts` | ✅ |
 | Decorator | `lib/patterns/structural/decorator.ts` | ✅ |
-| Bridge | — | 🚧 |
-| Composite | — | 🚧 |
-| Facade | — | 🚧 |
-| Flyweight | — | 🚧 |
-| Proxy | — | 🚧 |
+| Bridge | `lib/patterns/structural/bridge.ts` | ✅ |
+| Composite | `lib/patterns/structural/composite.ts` | ✅ |
+| Facade | `lib/patterns/structural/facade.ts` | ✅ |
+| Flyweight | `lib/patterns/structural/flyweight.ts` | ✅ |
+| Proxy | `lib/patterns/structural/proxy.ts` | ✅ |
 
 ## Requirements per pattern
 Each pattern data file must include:
