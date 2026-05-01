@@ -1,7 +1,7 @@
 # First Pattern to Build: Observer
 
 Build Observer end-to-end before creating any other pattern.
-This validates the full pipeline: data schema → ClassDiagram → SequenceDiagram → CodeSandbox.
+This validates the full pipeline: data schema → ClassDiagram → SequenceDiagram → CodeSandbox → code highlight sync.
 
 ## metadata
 - id: "observer"
@@ -28,19 +28,30 @@ This validates the full pipeline: data schema → ClassDiagram → SequenceDiagr
 - emailAlert: "EmailAlert"
 - smsAlert: "SMSAlert"
 
-## runtimeSequence steps (6 steps)
-1. client → subject: "subscribe(emailAlert)"  — "Client registers EmailAlert as an observer"
+## runtimeSequence steps (6 steps, with codeHighlight)
+1. client → subject: "subscribe(emailAlert)" — "Client registers EmailAlert as an observer"
    highlightNodes: [subject, emailAlert]
-2. client → subject: "subscribe(smsAlert)"    — "Client registers SMSAlert as an observer"
+   codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 }
+
+2. client → subject: "subscribe(smsAlert)" — "Client registers SMSAlert as an observer"
    highlightNodes: [subject, smsAlert]
-3. client → subject: "setState(newData)"      — "Client triggers a state change on the Subject"
+   codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 }
+
+3. client → subject: "setState(newData)" — "Client triggers a state change on the Subject"
    highlightNodes: [subject]
-4. subject → emailAlert: "update()"           — "Subject notifies EmailAlert — it runs update()"
+   codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 }
+
+4. subject → emailAlert: "update()" — "Subject notifies EmailAlert — it runs update()"
    highlightNodes: [subject, emailAlert]
-5. subject → smsAlert: "update()"             — "Subject notifies SMSAlert — it runs update()"
+   codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 }
+
+5. subject → smsAlert: "update()" — "Subject notifies SMSAlert — it runs update()"
    highlightNodes: [subject, smsAlert]
-6. emailAlert → emailAlert: "send()"          — "EmailAlert reacts by sending an email internally"
+   codeHighlight: { language: 'typescript', startLine: 29, endLine: 31 }
+
+6. emailAlert → emailAlert: "send()" — "EmailAlert reacts by sending an email internally"
    highlightNodes: [emailAlert]
+   codeHighlight: { language: 'typescript', startLine: 23, endLine: 25 }
 
 ## codeExamples (TypeScript)
 ````typescript

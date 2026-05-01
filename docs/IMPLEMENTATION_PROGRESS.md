@@ -1,163 +1,64 @@
 # Design Patterns Visualizer — Implementation Progress Report
 
-**Date:** April 30, 2026  
-**Status:** 9 of 23 Patterns Complete | Phase 9 In Progress
+**Date:** May 2, 2026  
+**Status:** 9 of 23 Patterns Complete | UI/UX Overhaul Complete | Phase 9 (Remaining Patterns) In Progress
 
 ---
 
 ## Executive Summary
 
-The Design Patterns Visualizer is a Next.js 15 application that provides interactive visualization of all 23 Gang-of-Four design patterns. The project has completed Phases 1-8, establishing a fully functional Observer pattern as a proof-of-concept. Phase 9 (implementing all 23 patterns) is pending.
+The Design Patterns Visualizer is a Next.js 16 application that provides interactive visualization of all 23 Gang-of-Four design patterns. The project has completed Phases 1-8, establishing a fully functional Observer pattern as a proof-of-concept, and recently completed a major **UI/UX Overhaul** to introduce a premium cyberpunk tech aesthetic with two-column split layouts, media-player controls, and synchronized code highlighting. 9 patterns have been fully implemented.
 
 ---
 
 ## Completed Phases
 
 ### Phase 1: Project Setup & Dependencies ✅
-
-**Completed:**
-- Initialized Next.js 16.2.4 with TypeScript
-- Configured Tailwind CSS 4
-- Set up shadcn/ui with Radix Nova preset
-- Installed required components: Tabs, Badge, Tooltip, Button, Card
+- Initialized Next.js 16 App Router with TypeScript
+- Configured Tailwind CSS with custom CSS variables
+- Set up shadcn/ui base components
 - Installed shiki for syntax highlighting
 
-**Files Modified:**
-- `package.json` - Added dependencies
-- `components.json` - shadcn configuration
-
----
-
 ### Phase 2: Type Definitions ✅
-
-**Created:** `lib/patterns/types.ts`
-
-**Types Defined:**
 - `PatternDefinition` - Main pattern data structure
-- `PatternMetadata` - Pattern identification (id, name, type, difficulty, intent)
-- `ClassNode` - Class diagram nodes (id, label, role, methods, fields, x, y, dimensions)
-- `ClassEdge` - Class diagram edges (from, to, type, label)
-- `Actor` - Sequence diagram actors
-- `Step` - Sequence diagram steps with highlight nodes
-- `StructureDiagram` - Nodes and edges collection
-- `RuntimeSequence` - Actors and steps
-- `BeforeAfter` - Before/after comparison structure
-- `CodeExamples` - Multi-language code support
-
----
+- `ClassNode`, `ClassEdge` - Class diagram structures
+- `Actor`, `Step` - Sequence diagram structures
+- Added `codeHighlight` field to `Step` for sequence-to-code synchronization
 
 ### Phase 3: Observer Pattern Data ✅
-
-**Created:** `lib/patterns/behavioral/observer.ts`
-
-**Pattern Data:**
-- **ID:** observer
-- **Name:** Observer
-- **Type:** behavioral
-- **Difficulty:** 1 (Easy)
-- **Intent:** Define a one-to-many dependency so all dependents are notified automatically when the subject changes.
-- **Related Patterns:** mediator, iterator, strategy
-
-**Structure Diagram:**
-- 4 nodes: Observer (interface), Subject (abstract), EmailAlert (concrete), SMSAlert (concrete)
-- 3 edges: Subject→Observer (association), EmailAlert→Observer (implements), SMSAlert→Observer (implements)
-
-**Runtime Sequence:**
-- 6 steps with actors: Client, Subject, EmailAlert, SMSAlert
-- Each step includes message, explanation, and highlightNodes
-
-**Code Examples:**
-- TypeScript, Python, Java, Go implementations
-
----
+- Fully implemented Observer as the first end-to-end pattern.
+- Validated Structure Diagram, Runtime Sequence, and Code Examples.
 
 ### Phase 4: ClassDiagram Component ✅
-
-**Created:** `components/ClassDiagram.tsx`
-
-**Features:**
 - SVG-based rendering with manual node positioning
-- Node rendering with role stereotypes («interface», «abstract», «concrete», «client»)
-- Edge rendering with appropriate arrowheads (extends, implements, uses, creates, association)
+- Edge rendering with appropriate arrowheads
 - Active node highlighting with teal border and glow filter
-- Click handling for node selection
-- Responsive to node dimensions
-
-**SVG Elements:**
-- Custom markers for different edge types
-- Glow filter for active state
-- Curved paths for edge routing
-
----
 
 ### Phase 5: Sequence Diagram & Stepper ✅
-
-**Created Files:**
-- `hooks/usePatternStepper.ts` - Step navigation hook
-- `components/SequenceDiagram.tsx` - Timeline visualization
-
-**usePatternStepper Hook:**
-- Wraps useState with boundary checks
-- Exports: currentStep, total, canNext, canPrev, next, prev, goToStep
-
-**SequenceDiagram Component:**
-- Vertical timeline with actor columns
-- Step arrows with message labels
-- Active step highlighting (teal)
-- Past steps dimmed, future steps faint
-- Self-referencing arrows for same-actor steps
-
----
+- `usePatternStepper` - Step navigation hook with **auto-play interval support** and speed control
+- `SequenceDiagram` - Vertical timeline visualization with active step glowing arrow
 
 ### Phase 6: CodeSandbox Component ✅
-
-**Created:** `components/CodeSandbox.tsx`
-
-**Features:**
 - Language tabs (TypeScript, Python, Java, Go)
-- Syntax highlighting using shiki
-- Dark theme code blocks
-- Loading state handling
-- Fallback to plain text on highlight failure
-
----
+- Syntax highlighting using shiki (`github-dark` theme)
+- **Code Highlight Overlay** syncing with sequence steps
 
 ### Phase 7: Pattern Page Integration ✅
-
-**Created Files:**
-- `components/PatternPage.tsx` - Main pattern display component
-- `app/patterns/[type]/[slug]/page.tsx` - Dynamic route page
-
-**PatternPage Features:**
-- Pattern header with name, type badge, difficulty indicator
-- Tabs: Structure, Runtime Sequence, Before/After
-- ClassDiagram integration with node selection
-- SequenceDiagram with step controls
-- Step navigation (Previous/Next buttons)
-- Current step explanation display
-- CodeSandbox integration
-- Related patterns chips
-
-**Route:**
-- `/patterns/[type]/[slug]` - Dynamic pattern pages
-- Static generation via generateStaticParams
-
----
+- Two-column layout (`PatternPage.tsx`)
+- Inline ViewToggle [Structure] [Sequence] [B/A]
+- `ComingSoon` placeholder for Before/After view
+- Static generation via `generateStaticParams`
 
 ### Phase 8: Home Page ✅
-
-**Modified:** `app/page.tsx`
-
-**Features:**
-- Header with project title and description
 - Pattern grid grouped by type (Creational, Structural, Behavioral)
-- Pattern cards with:
-  - Type badge (color-coded)
-  - Difficulty badge (Easy/Medium/Hard)
-  - Pattern name
-  - Intent description (truncated)
-- Link to individual pattern pages
-- Footer with credits
+- `HomeButton` component for easy navigation
+- `RelatedPatterns` chips at the bottom of pages
+
+### Phase 9.1: UI/UX Overhaul ✅
+- Implemented Cyberpunk design tokens in `globals.css`
+- Added `.cyber-panel` class with gradient mask borders
+- Upgraded StepControls to a media-player layout (Play/Pause, Skip, Speed)
+- Added `CircuitDecoration` SVG background animation
 
 ---
 
@@ -166,63 +67,48 @@ The Design Patterns Visualizer is a Next.js 15 application that provides interac
 ```
 design_pattern_visualizer/
 ├── app/
-│   ├── layout.tsx              # Root layout with dark theme
-│   ├── page.tsx                # Home page with pattern grid
-│   └── patterns/
-│       └── [type]/[slug]/
-│           └── page.tsx        # Dynamic pattern page
+│   ├── layout.tsx              
+│   ├── page.tsx                
+│   └── patterns/[type]/[slug]/page.tsx
 ├── components/
-│   ├── ClassDiagram.tsx       # SVG class diagram renderer
-│   ├── SequenceDiagram.tsx   # Runtime sequence timeline
-│   ├── CodeSandbox.tsx       # Syntax-highlighted code
-│   ├── PatternPage.tsx       # Main pattern display
-│   └── ui/                   # shadcn/ui components
+│   ├── CircuitDecoration.tsx   
+│   ├── ClassDiagram.tsx       
+│   ├── CodeSandbox.tsx       
+│   ├── ComingSoon.tsx
+│   ├── HomeButton.tsx
+│   ├── PatternPage.tsx       
+│   ├── SequenceDiagram.tsx   
+│   └── ui/                   
 ├── hooks/
-│   └── usePatternStepper.ts  # Step navigation hook
+│   └── usePatternStepper.ts  
 ├── lib/
 │   ├── patterns/
-│   │   ├── types.ts          # TypeScript interfaces
-│   │   ├── index.ts          # Pattern loading utilities
-│   │   └── behavioral/
-│   │       └── observer.ts  # Observer pattern data
-│   └── utils.ts              # Utility functions (cn)
+│   │   ├── types.ts          
+│   │   ├── index.ts          
+│   │   ├── registry.ts
+│   │   ├── behavioral/
+│   │   ├── creational/
+│   │   └── structural/
+│   └── utils.ts              
 ├── docs/
-│   └── IMPLEMENTATION_PROGRESS.md  # This file
+│   └── IMPLEMENTATION_PROGRESS.md  
 └── package.json
-```
-
----
-
-## Build Status
-
-```
-✓ Compiled successfully in 3.9s
-✓ Finished TypeScript in 3.3s
-✓ Collecting page data using 6 workers in 695ms
-✓ Generating static pages using 6 workers (5/5) in 926ms
-✓ Finalizing page optimization in 15ms
-
-Route (app)
-┌ ○ /
-├ ○ /_not-found
-└ ● /patterns/[type]/[slug]
-  └ /patterns/behavioral/observer
 ```
 
 ---
 
 ## Remaining Work (Phase 9)
 
-### Patterns to Implement
+### Patterns to Implement (14 Remaining)
 
-**Creational (5):**
+**Creational (4/5 Complete):**
 1. AbstractFactory ← **COMPLETE**
 2. Builder ← **COMPLETE**
 3. FactoryMethod ← **COMPLETE**
 4. Prototype
 5. Singleton ← **COMPLETE**
 
-**Structural (7):**
+**Structural (2/7 Complete):**
 6. Adapter ← **COMPLETE**
 7. Bridge
 8. Composite
@@ -231,7 +117,7 @@ Route (app)
 11. Flyweight
 12. Proxy
 
-**Behavioral (11):**
+**Behavioral (3/11 Complete):**
 13. ChainOfResponsibility
 14. Command ← **COMPLETE**
 15. Interpreter
@@ -244,13 +130,6 @@ Route (app)
 22. TemplateMethod
 23. Visitor
 
-### Implementation Approach
-
-1. Use Observer pattern as template
-2. Create pattern data files in `lib/patterns/[type]/`
-3. Update `lib/patterns/index.ts` to export all patterns
-4. Update `generateStaticParams` in pattern page
-
 ---
 
 ## Technical Decisions
@@ -260,14 +139,16 @@ Route (app)
 | Manual SVG positioning | Full control over node placement per pattern |
 | No global state (Zustand) | Each page self-contained with useState |
 | CSS-only animations | No Framer Motion needed for this prototype |
-| Static generation | generateStaticParams for all 23 patterns |
+| Static generation | `generateStaticParams` for all 23 patterns |
 | shiki for syntax highlighting | Used by shadcn, better output than alternatives |
+| Two-column layout | Allows simultaneous viewing of architecture and code |
+| Auto-play sequence | Better interactive experience without manual clicking |
 
 ---
 
 ## Visual Design
 
-**Theme:** Dark, technical, high-contrast
+**Theme:** Cyberpunk, technical, high-contrast (`.cyber-panel`)
 
 | Element | Value |
 |---------|-------|
@@ -280,37 +161,15 @@ Route (app)
 | Secondary | #f59e0b (amber) |
 
 **Typography:**
-- Headings: JetBrains Mono / Geist Mono
-- Body: System sans / Geist Sans
+- Headings: Geist Sans / System sans
+- Body: Geist Sans / System sans
+- Code/Diagrams: Geist Mono / JetBrains Mono
 
 ---
 
 ## Next Steps
 
-1. **Add remaining 22 patterns** - Create pattern data files following Observer template
-2. **Enhance home page** - Display all 23 patterns when available
-3. **Add pattern search** - Enable filtering by name or type
-4. **Improve animations** - Add smooth transitions between steps
-5. **Mobile responsive** - Ensure diagrams scale on smaller screens
-
----
-
-## Dependencies
-
-```json
-{
-  "next": "16.2.4",
-  "react": "19.2.4",
-  "react-dom": "19.2.4",
-  "shiki": "^1.0.0",
-  "clsx": "^latest",
-  "tailwind-merge": "^latest",
-  "@radix-ui/react-tabs": "^latest",
-  "@radix-ui/react-slot": "^latest",
-  "@radix-ui/react-tooltip": "^latest"
-}
-```
-
----
-
-*Report generated: April 30, 2026*
+1. **Add remaining 14 patterns** - Create pattern data files following the established templates and ensure `codeHighlight` arrays are populated.
+2. **Add real Before/After data** - Replace the "Coming Soon" placeholder where appropriate (e.g. Adapter, Facade).
+3. **Add pattern search** - Enable filtering by name or type on the home page.
+4. **Mobile responsive** - Ensure two-column layout falls back gracefully on smaller screens.

@@ -1,10 +1,11 @@
 # PatternDefinition Data Schema
 
-Every pattern is one TypeScript file in lib/patterns/[type]/[name].ts
-exporting a PatternDefinition object.
+Every pattern is one TypeScript file in `lib/patterns/[type]/[name].ts`
+exporting a `PatternDefinition` object.
 
 ## Types
 
+```typescript
 type PatternDefinition = {
   metadata: {
     id: string
@@ -60,11 +61,42 @@ type Actor = {
   role: string
 }
 
+type CodeHighlight = {
+  language: 'typescript' | 'python' | 'java' | 'go'
+  startLine: number    // 1-indexed line in codeExamples[language] string
+  endLine: number      // inclusive
+}
+
 type Step = {
   id: string
-  from: string        // actor id
-  to: string          // actor id
-  message: string     // method call e.g. "notify()"
-  explanation: string // plain English
-  highlightNodes: string[]   // class diagram node ids to highlight during this step
+  from: string              // actor id
+  to: string                // actor id
+  message: string           // method call e.g. "notify()"
+  explanation: string       // plain English
+  highlightNodes: string[]  // class diagram node ids to highlight during this step
+  codeHighlight?: CodeHighlight  // optional code panel sync data
 }
+```
+
+## CodeHighlight line numbering convention
+
+Line numbers in `codeHighlight` reference lines within the `codeExamples[language]` string,
+counting from **line 1** at the top of that string. They do NOT reference the line numbers
+in the source `.ts` file.
+
+Example: If `codeExamples.typescript` starts with:
+```
+interface Observer {          // line 1
+  update(data: unknown): void; // line 2
+}                              // line 3
+```
+
+Then `{ startLine: 1, endLine: 3 }` highlights the entire `Observer` interface.
+
+## Pattern registry
+
+All patterns are registered in `lib/patterns/registry.ts` via a `Map<string, PatternDefinition>`.
+The registry exports:
+- `getPatternBySlug(type, slug)` — returns a single pattern
+- `getAllPatterns()` — returns all patterns for the home grid
+- `getPatternsByType(type)` — returns patterns filtered by category
