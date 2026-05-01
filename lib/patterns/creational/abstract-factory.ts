@@ -115,7 +115,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'createButton()',
         explanation: 'The client requests a Button from the currently configured factory.',
         highlightNodes: ['win_factory'],
-        codeHighlight: { language: 'typescript', startLine: 54, endLine: 56 },
+        codeHighlight: { typescript: { startLine: 54, endLine: 56 } },
       },
       {
         id: '2',
@@ -124,7 +124,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'new WinButton()',
         explanation: 'The factory instantiates the Windows-specific button variant.',
         highlightNodes: ['win_factory', 'win_button'],
-        codeHighlight: { language: 'typescript', startLine: 15, endLine: 18 },
+        codeHighlight: { typescript: { startLine: 15, endLine: 18 } },
       },
       {
         id: '3',
@@ -133,7 +133,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'return Button',
         explanation: 'The factory returns it to the client as a generic Button interface.',
         highlightNodes: ['win_button'],
-        codeHighlight: { language: 'typescript', startLine: 54, endLine: 56 },
+        codeHighlight: { typescript: { startLine: 54, endLine: 56 } },
       },
       {
         id: '4',
@@ -142,7 +142,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'createCheckbox()',
         explanation: 'The client requests a Checkbox from the same factory.',
         highlightNodes: ['win_factory'],
-        codeHighlight: { language: 'typescript', startLine: 57, endLine: 59 },
+        codeHighlight: { typescript: { startLine: 57, endLine: 59 } },
       },
       {
         id: '5',
@@ -151,7 +151,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'new WinCheckbox()',
         explanation: 'The factory instantiates the Windows-specific checkbox variant.',
         highlightNodes: ['win_factory', 'win_checkbox'],
-        codeHighlight: { language: 'typescript', startLine: 21, endLine: 24 },
+        codeHighlight: { typescript: { startLine: 21, endLine: 24 } },
       },
       {
         id: '6',
@@ -160,7 +160,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'return Checkbox',
         explanation: 'The factory returns it to the client as a generic Checkbox interface.',
         highlightNodes: ['win_checkbox'],
-        codeHighlight: { language: 'typescript', startLine: 57, endLine: 59 },
+        codeHighlight: { typescript: { startLine: 57, endLine: 59 } },
       },
       {
         id: '7',
@@ -169,7 +169,7 @@ export const abstractFactoryPattern: PatternDefinition = {
         message: 'paint()',
         explanation: 'The client uses the products together, safely guaranteed they match the same OS family.',
         highlightNodes: ['win_button', 'win_checkbox'],
-        codeHighlight: { language: 'typescript', startLine: 15, endLine: 18 },
+        codeHighlight: { typescript: { startLine: 15, endLine: 18 } },
       },
     ],
   },

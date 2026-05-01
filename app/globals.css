@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 :root {
   /* === Cyberpunk Design System === */
   --bg-base: #0f1117;
@@ -53,12 +54,10 @@ body {
   inset: 0;
   border-radius: 12px;
   padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(0, 217, 184, 0.1) 0%,
-    transparent 50%,
-    rgba(0, 217, 184, 0.05) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(0, 217, 184, 0.1) 0%,
+      transparent 50%,
+      rgba(0, 217, 184, 0.05) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -228,9 +227,12 @@ body {
 
 /* === Coming Soon Pulse === */
 @keyframes pulse-border {
-  0%, 100% {
+
+  0%,
+  100% {
     border-color: rgba(0, 217, 184, 0.2);
   }
+
   50% {
     border-color: rgba(0, 217, 184, 0.5);
   }
@@ -242,9 +244,12 @@ body {
 
 /* === Circuit Decoration Animation === */
 @keyframes circuit-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.3;
   }
+
   50% {
     opacity: 0.7;
   }
@@ -254,10 +259,21 @@ body {
   animation: circuit-glow 4s ease-in-out infinite;
 }
 
-.circuit-node:nth-child(2) { animation-delay: 1s; }
-.circuit-node:nth-child(3) { animation-delay: 2s; }
-.circuit-node:nth-child(4) { animation-delay: 0.5s; }
-.circuit-node:nth-child(5) { animation-delay: 1.5s; }
+.circuit-node:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.circuit-node:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.circuit-node:nth-child(4) {
+  animation-delay: 0.5s;
+}
+
+.circuit-node:nth-child(5) {
+  animation-delay: 1.5s;
+}
 
 /* === Shiki Code Block Overrides === */
 .shiki-code pre {

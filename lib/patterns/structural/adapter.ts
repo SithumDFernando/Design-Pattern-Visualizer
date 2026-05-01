@@ -65,7 +65,7 @@ export const adapterPattern: PatternDefinition = {
         message: 'analyze(emptyJson)',
         explanation: 'Client calls the standard interface method on the Adapter, expecting standard behavior.',
         highlightNodes: ['client', 'adapter'],
-        codeHighlight: { language: 'typescript', startLine: 26, endLine: 36 },
+        codeHighlight: { typescript: { startLine: 26, endLine: 36 } },
       },
       {
         id: '2',
@@ -74,7 +74,7 @@ export const adapterPattern: PatternDefinition = {
         message: 'getXMLData()',
         explanation: 'The Adapter translates the request and calls the incompatible legacy method on the Adaptee.',
         highlightNodes: ['adapter', 'adaptee'],
-        codeHighlight: { language: 'typescript', startLine: 13, endLine: 15 },
+        codeHighlight: { typescript: { startLine: 13, endLine: 15 } },
       },
       {
         id: '3',
@@ -83,7 +83,7 @@ export const adapterPattern: PatternDefinition = {
         message: 'returns <xml>data</xml>',
         explanation: 'The Legacy system returns data in its own specific format.',
         highlightNodes: ['adaptee', 'adapter'],
-        codeHighlight: { language: 'typescript', startLine: 13, endLine: 15 },
+        codeHighlight: { typescript: { startLine: 13, endLine: 15 } },
       },
       {
         id: '4',
@@ -92,7 +92,7 @@ export const adapterPattern: PatternDefinition = {
         message: 'convert XML -> JSON',
         explanation: 'The Adapter internally converts the XML payload into the JSON format expected by the Target interface.',
         highlightNodes: ['adapter'],
-        codeHighlight: { language: 'typescript', startLine: 30, endLine: 32 },
+        codeHighlight: { typescript: { startLine: 30, endLine: 32 } },
       },
       {
         id: '5',
@@ -101,7 +101,7 @@ export const adapterPattern: PatternDefinition = {
         message: 'returns JSON results',
         explanation: 'The Adapter successfully processes the request and returns the standardized result to the Client.',
         highlightNodes: ['adapter', 'client'],
-        codeHighlight: { language: 'typescript', startLine: 34, endLine: 36 },
+        codeHighlight: { typescript: { startLine: 34, endLine: 36 } },
       },
     ],
   },

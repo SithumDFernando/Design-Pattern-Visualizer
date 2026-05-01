@@ -19,7 +19,7 @@ export const observerPattern: PatternDefinition = {
         role: 'interface',
         methods: ['update()'],
         x: 40,
-        y: 80,
+        y: 60,
         width: 160,
         height: 80,
       },
@@ -29,10 +29,10 @@ export const observerPattern: PatternDefinition = {
         role: 'abstract',
         methods: ['subscribe()', 'unsubscribe()', 'notify()'],
         fields: ['observers: Observer[]'],
-        x: 280,
-        y: 80,
-        width: 160,
-        height: 100,
+        x: 300,
+        y: 60,
+        width: 200,
+        height: 110,
       },
       {
         id: 'emailAlert',
@@ -40,8 +40,8 @@ export const observerPattern: PatternDefinition = {
         role: 'concrete',
         methods: ['update()', 'send()'],
         x: 40,
-        y: 240,
-        width: 160,
+        y: 260,
+        width: 170,
         height: 80,
       },
       {
@@ -49,8 +49,8 @@ export const observerPattern: PatternDefinition = {
         label: 'SMSAlert',
         role: 'concrete',
         methods: ['update()'],
-        x: 280,
-        y: 240,
+        x: 300,
+        y: 260,
         width: 160,
         height: 60,
       },
@@ -92,7 +92,13 @@ export const observerPattern: PatternDefinition = {
         message: 'subscribe(emailAlert)',
         explanation: 'Client registers EmailAlert as an observer',
         highlightNodes: ['subject', 'emailAlert'],
-        codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 },
+        codeHighlight: {
+          typescript: { startLine: 8, endLine: 10 },
+          python: { startLine: 12, endLine: 13 },
+          java: { startLine: 10, endLine: 12 },
+          cpp: { startLine: 16, endLine: 18 },
+          go: { startLine: 12, endLine: 14 }
+        },
       },
       {
         id: 'step2',
@@ -101,7 +107,13 @@ export const observerPattern: PatternDefinition = {
         message: 'subscribe(smsAlert)',
         explanation: 'Client registers SMSAlert as an observer',
         highlightNodes: ['subject', 'smsAlert'],
-        codeHighlight: { language: 'typescript', startLine: 6, endLine: 8 },
+        codeHighlight: {
+          typescript: { startLine: 8, endLine: 10 },
+          python: { startLine: 12, endLine: 13 },
+          java: { startLine: 10, endLine: 12 },
+          cpp: { startLine: 16, endLine: 18 },
+          go: { startLine: 12, endLine: 14 }
+        },
       },
       {
         id: 'step3',
@@ -110,7 +122,13 @@ export const observerPattern: PatternDefinition = {
         message: 'setState(newData)',
         explanation: 'Client triggers a state change on the Subject',
         highlightNodes: ['subject'],
-        codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 },
+        codeHighlight: {
+          typescript: { startLine: 16, endLine: 18 },
+          python: { startLine: 18, endLine: 20 },
+          java: { startLine: 18, endLine: 22 },
+          cpp: { startLine: 24, endLine: 28 },
+          go: { startLine: 25, endLine: 29 }
+        },
       },
       {
         id: 'step4',
@@ -119,7 +137,13 @@ export const observerPattern: PatternDefinition = {
         message: 'update()',
         explanation: 'Subject notifies EmailAlert — it runs update()',
         highlightNodes: ['subject', 'emailAlert'],
-        codeHighlight: { language: 'typescript', startLine: 14, endLine: 16 },
+        codeHighlight: {
+          typescript: { startLine: 22, endLine: 24 },
+          python: { startLine: 23, endLine: 24 },
+          java: { startLine: 28, endLine: 30 },
+          cpp: { startLine: 33, endLine: 35 },
+          go: { startLine: 33, endLine: 35 }
+        },
       },
       {
         id: 'step5',
@@ -128,7 +152,13 @@ export const observerPattern: PatternDefinition = {
         message: 'update()',
         explanation: 'Subject notifies SMSAlert — it runs update()',
         highlightNodes: ['subject', 'smsAlert'],
-        codeHighlight: { language: 'typescript', startLine: 29, endLine: 31 },
+        codeHighlight: {
+          typescript: { startLine: 32, endLine: 34 },
+          python: { startLine: 30, endLine: 31 },
+          java: { startLine: 39, endLine: 41 },
+          cpp: { startLine: 44, endLine: 46 },
+          go: { startLine: 43, endLine: 45 }
+        },
       },
       {
         id: 'step6',
@@ -137,7 +167,13 @@ export const observerPattern: PatternDefinition = {
         message: 'send()',
         explanation: 'EmailAlert reacts by sending an email internally',
         highlightNodes: ['emailAlert'],
-        codeHighlight: { language: 'typescript', startLine: 23, endLine: 25 },
+        codeHighlight: {
+          typescript: { startLine: 26, endLine: 28 },
+          python: { startLine: 26, endLine: 27 },
+          java: { startLine: 32, endLine: 34 },
+          cpp: { startLine: 37, endLine: 39 },
+          go: { startLine: 37, endLine: 39 }
+        },
       },
     ],
   },
@@ -251,6 +287,53 @@ class SMSAlert implements Observer {
         System.out.println("SMS: " + data);
     }
 }`,
+    cpp: `#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+
+class Observer {
+public:
+    virtual ~Observer() = default;
+    virtual void update(const std::string& data) = 0;
+};
+
+class Subject {
+private:
+    std::vector<Observer*> observers;
+public:
+    void subscribe(Observer* o) {
+        observers.push_back(o);
+    }
+    
+    void unsubscribe(Observer* o) {
+        observers.erase(std::remove(observers.begin(), observers.end(), o), observers.end());
+    }
+    
+    void notify(const std::string& data) {
+        for (auto* o : observers) {
+            o->update(data);
+        }
+    }
+};
+
+class EmailAlert : public Observer {
+public:
+    void update(const std::string& data) override {
+        send(data);
+    }
+private:
+    void send(const std::string& data) {
+        std::cout << "Email: " << data << "\\n";
+    }
+};
+
+class SMSAlert : public Observer {
+public:
+    void update(const std::string& data) override {
+        std::cout << "SMS: " << data << "\\n";
+    }
+};`,
     go: `package main
 
 import "fmt"

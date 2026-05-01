@@ -17,7 +17,9 @@ export const commandPattern: PatternDefinition = {
         role: 'client',
         methods: [],
         x: 40,
-        y: 160,
+        y: 80,
+        width: 140,
+        height: 60,
       },
       {
         id: 'invoker',
@@ -25,16 +27,20 @@ export const commandPattern: PatternDefinition = {
         role: 'abstract',
         fields: ['- command: Command'],
         methods: ['+ setCommand(c)', '+ pressButton()'],
-        x: 260,
+        x: 240,
         y: 40,
+        width: 190,
+        height: 110,
       },
       {
         id: 'command_interface',
         label: 'Command',
         role: 'interface',
         methods: ['+ execute()', '+ undo()'],
-        x: 480,
-        y: 40,
+        x: 500,
+        y: 50,
+        width: 160,
+        height: 80,
       },
       {
         id: 'command_on',
@@ -42,8 +48,10 @@ export const commandPattern: PatternDefinition = {
         role: 'concrete',
         fields: ['- light: Light'],
         methods: ['+ execute()', '+ undo()'],
-        x: 360,
-        y: 200,
+        x: 380,
+        y: 220,
+        width: 170,
+        height: 110,
       },
       {
         id: 'command_off',
@@ -52,15 +60,19 @@ export const commandPattern: PatternDefinition = {
         fields: ['- light: Light'],
         methods: ['+ execute()', '+ undo()'],
         x: 600,
-        y: 200,
+        y: 220,
+        width: 170,
+        height: 110,
       },
       {
         id: 'receiver',
         label: 'Light (Receiver)',
         role: 'concrete',
         methods: ['+ turnOn()', '+ turnOff()'],
-        x: 480,
-        y: 340,
+        x: 490,
+        y: 390,
+        width: 170,
+        height: 80,
       },
     ],
     edges: [
@@ -89,7 +101,13 @@ export const commandPattern: PatternDefinition = {
         message: 'new TurnOnCommand(light)',
         explanation: 'Client creates a concrete Command object and passes the Receiver (Light) to it.',
         highlightNodes: ['client', 'command_on', 'receiver'],
-        codeHighlight: { language: 'typescript', startLine: 23, endLine: 29 },
+        codeHighlight: {
+          typescript: { startLine: 99, endLine: 100 },
+          python: { startLine: 52, endLine: 53 },
+          java: { startLine: 50, endLine: 51 },
+          cpp: { startLine: 49, endLine: 50 },
+          go: { startLine: 53, endLine: 54 }
+        },
       },
       {
         id: '2',
@@ -98,7 +116,13 @@ export const commandPattern: PatternDefinition = {
         message: 'setCommand(command)',
         explanation: 'Client parameterizes the Invoker (Remote) with the Command.',
         highlightNodes: ['client', 'invoker'],
-        codeHighlight: { language: 'typescript', startLine: 66, endLine: 68 },
+        codeHighlight: {
+          typescript: { startLine: 105, endLine: 105 },
+          python: { startLine: 56, endLine: 56 },
+          java: { startLine: 54, endLine: 54 },
+          cpp: { startLine: 53, endLine: 53 },
+          go: { startLine: 57, endLine: 57 }
+        },
       },
       {
         id: '3',
@@ -107,7 +131,13 @@ export const commandPattern: PatternDefinition = {
         message: 'pressButton()',
         explanation: 'At some later point, a user clicks a UI button, triggering the Invoker.',
         highlightNodes: ['client', 'invoker'],
-        codeHighlight: { language: 'typescript', startLine: 70, endLine: 76 },
+        codeHighlight: {
+          typescript: { startLine: 106, endLine: 106 },
+          python: { startLine: 57, endLine: 57 },
+          java: { startLine: 55, endLine: 55 },
+          cpp: { startLine: 54, endLine: 54 },
+          go: { startLine: 58, endLine: 58 }
+        },
       },
       {
         id: '4',
@@ -116,7 +146,13 @@ export const commandPattern: PatternDefinition = {
         message: 'execute()',
         explanation: 'The Invoker does not know what the command does, it just calls execute().',
         highlightNodes: ['invoker', 'command_interface', 'command_on'],
-        codeHighlight: { language: 'typescript', startLine: 32, endLine: 35 },
+        codeHighlight: {
+          typescript: { startLine: 77, endLine: 78 },
+          python: { startLine: 43, endLine: 44 },
+          java: { startLine: 41, endLine: 42 },
+          cpp: { startLine: 42, endLine: 43 },
+          go: { startLine: 47, endLine: 47 }
+        },
       },
       {
         id: '5',
@@ -125,7 +161,13 @@ export const commandPattern: PatternDefinition = {
         message: 'turnOn()',
         explanation: 'The Command knows exactly which method to call on the Receiver to fulfill the request.',
         highlightNodes: ['command_on', 'receiver'],
-        codeHighlight: { language: 'typescript', startLine: 9, endLine: 12 },
+        codeHighlight: {
+          typescript: { startLine: 38, endLine: 38 },
+          python: { startLine: 23, endLine: 24 },
+          java: { startLine: 26, endLine: 27 },
+          cpp: { startLine: 29, endLine: 29 },
+          go: { startLine: 28, endLine: 29 }
+        },
       },
       {
         id: '6',
@@ -134,7 +176,13 @@ export const commandPattern: PatternDefinition = {
         message: 'Light turns on',
         explanation: 'The Receiver executes the actual business logic.',
         highlightNodes: ['receiver'],
-        codeHighlight: { language: 'typescript', startLine: 9, endLine: 12 },
+        codeHighlight: {
+          typescript: { startLine: 14, endLine: 15 },
+          python: { startLine: 12, endLine: 14 },
+          java: { startLine: 10, endLine: 12 },
+          cpp: { startLine: 15, endLine: 17 },
+          go: { startLine: 14, endLine: 16 }
+        },
       },
     ],
   },
@@ -259,5 +307,232 @@ function clientCode() {
 
 clientCode();
 `,
+    python: `from abc import ABC, abstractmethod
+
+class Command(ABC):
+    @abstractmethod
+    def execute(self): pass
+    @abstractmethod
+    def undo(self): pass
+
+class Light:
+    def __init__(self):
+        self.is_on = False
+    def turn_on(self):
+        self.is_on = True
+        print("Light is ON")
+    def turn_off(self):
+        self.is_on = False
+        print("Light is OFF")
+
+class TurnOnLightCommand(Command):
+    def __init__(self, light: Light):
+        self.light = light
+    def execute(self):
+        self.light.turn_on()
+    def undo(self):
+        self.light.turn_off()
+
+class TurnOffLightCommand(Command):
+    def __init__(self, light: Light):
+        self.light = light
+    def execute(self):
+        self.light.turn_off()
+    def undo(self):
+        self.light.turn_on()
+
+class RemoteControl:
+    def __init__(self):
+        self.history = []
+        self.active_command = None
+    def set_command(self, command: Command):
+        self.active_command = command
+    def press_button(self):
+        if self.active_command:
+            self.active_command.execute()
+            self.history.append(self.active_command)
+    def press_undo(self):
+        if self.history:
+            self.history.pop().undo()
+
+def client_code():
+    light = Light()
+    turn_on = TurnOnLightCommand(light)
+    
+    remote = RemoteControl()
+    remote.set_command(turn_on)
+    remote.press_button()`,
+    java: `import java.util.Stack;
+
+interface Command {
+    void execute();
+    void undo();
+}
+
+class Light {
+    private boolean isOn = false;
+    public void turnOn() {
+        isOn = true;
+        System.out.println("Light is ON");
+    }
+    public void turnOff() {
+        isOn = false;
+        System.out.println("Light is OFF");
+    }
+}
+
+class TurnOnLightCommand implements Command {
+    private Light light;
+    public TurnOnLightCommand(Light light) {
+        this.light = light;
+    }
+    public void execute() {
+        light.turnOn();
+    }
+    public void undo() {
+        light.turnOff();
+    }
+}
+
+class RemoteControl {
+    private Stack<Command> history = new Stack<>();
+    private Command activeCommand;
+
+    public void setCommand(Command command) {
+        this.activeCommand = command;
+    }
+    public void pressButton() {
+        if (activeCommand != null) {
+            activeCommand.execute();
+            history.push(activeCommand);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Light light = new Light();
+        Command turnOn = new TurnOnLightCommand(light);
+        
+        RemoteControl remote = new RemoteControl();
+        remote.setCommand(turnOn);
+        remote.pressButton();
+    }
+}`,
+    cpp: `#include <iostream>
+#include <stack>
+#include <memory>
+
+class Command {
+public:
+    virtual ~Command() = default;
+    virtual void execute() = 0;
+    virtual void undo() = 0;
+};
+
+class Light {
+    bool isOn = false;
+public:
+    void turnOn() {
+        isOn = true;
+        std::cout << "Light is ON\\n";
+    }
+    void turnOff() {
+        isOn = false;
+        std::cout << "Light is OFF\\n";
+    }
+};
+
+class TurnOnLightCommand : public Command {
+    std::shared_ptr<Light> light;
+public:
+    TurnOnLightCommand(std::shared_ptr<Light> l) : light(l) {}
+    void execute() override { light->turnOn(); }
+    void undo() override { light->turnOff(); }
+};
+
+class RemoteControl {
+    std::stack<std::shared_ptr<Command>> history;
+    std::shared_ptr<Command> activeCommand;
+public:
+    void setCommand(std::shared_ptr<Command> c) {
+        activeCommand = c;
+    }
+    void pressButton() {
+        if (activeCommand) {
+            activeCommand->execute();
+            history.push(activeCommand);
+        }
+    }
+};
+
+int main() {
+    auto light = std::make_shared<Light>();
+    auto turnOn = std::make_shared<TurnOnLightCommand>(light);
+    
+    RemoteControl remote;
+    remote.setCommand(turnOn);
+    remote.pressButton();
+}`,
+    go: `package main
+
+import "fmt"
+
+type Command interface {
+	Execute()
+	Undo()
+}
+
+type Light struct {
+	isOn bool
+}
+
+func (l *Light) TurnOn() {
+	l.isOn = true
+	fmt.Println("Light is ON")
+}
+
+func (l *Light) TurnOff() {
+	l.isOn = false
+	fmt.Println("Light is OFF")
+}
+
+type TurnOnLightCommand struct {
+	light *Light
+}
+
+func (c *TurnOnLightCommand) Execute() {
+	c.light.TurnOn()
+}
+
+func (c *TurnOnLightCommand) Undo() {
+	c.light.TurnOff()
+}
+
+type RemoteControl struct {
+	history       []Command
+	activeCommand Command
+}
+
+func (r *RemoteControl) SetCommand(c Command) {
+	r.activeCommand = c
+}
+
+func (r *RemoteControl) PressButton() {
+	if r.activeCommand != nil {
+		r.activeCommand.Execute()
+		r.history = append(r.history, r.activeCommand)
+	}
+}
+
+func main() {
+	light := &Light{}
+	turnOn := &TurnOnLightCommand{light: light}
+
+	remote := &RemoteControl{}
+	remote.SetCommand(turnOn)
+	remote.PressButton()
+}
+`
   },
 };

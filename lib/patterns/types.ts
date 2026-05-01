@@ -38,10 +38,17 @@ export interface Actor {
   role: string;
 }
 
-export interface CodeHighlight {
-  language: 'typescript' | 'python' | 'java' | 'go';
+export interface LineRange {
   startLine: number;
   endLine: number;
+}
+
+export interface CodeHighlight {
+  typescript?: LineRange;
+  python?: LineRange;
+  java?: LineRange;
+  cpp?: LineRange;
+  go?: LineRange;
 }
 
 export interface Step {
@@ -81,6 +88,7 @@ export interface CodeExamples {
   typescript?: string;
   python?: string;
   java?: string;
+  cpp?: string;
   go?: string;
 }
 

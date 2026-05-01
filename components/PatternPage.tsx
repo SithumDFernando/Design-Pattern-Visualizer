@@ -90,9 +90,9 @@ export function PatternPage({ pattern }: PatternPageProps) {
         </div>
 
         {/* Two-column layout */}
-        <div className="flex flex-col lg:flex-row gap-5">
+        <div className="flex flex-col lg:flex-row gap-5 lg:h-[calc(100vh-220px)]">
           {/* Left Column: Architecture Panel */}
-          <div className="flex-1 min-w-0 flex flex-col">
+          <div className="flex-1 min-w-0 flex flex-col min-h-0">
             <div className="cyber-panel flex-1 flex flex-col">
               {/* Panel Header with inline toggle */}
               <div className="panel-header">
@@ -119,82 +119,9 @@ export function PatternPage({ pattern }: PatternPageProps) {
                 </div>
               </div>
 
-              {/* Architecture Content */}
-              <div className="flex-1 p-4 overflow-auto">
-                {/* Structure View */}
-                {viewMode === 'structure' && (
-                  <div className="flex flex-col gap-4">
-                    <div className="overflow-x-auto">
-                      <ClassDiagram
-                        nodes={pattern.structureDiagram.nodes}
-                        edges={pattern.structureDiagram.edges}
-                        onNodeClick={setSelectedNode}
-                      />
-                    </div>
-                    {/* Node detail panel */}
-                    {selectedNode && (
-                      <div className="p-4 bg-[#222536] rounded-lg border border-[#2a2d3e]">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-semibold text-[#e2e8f0]">{selectedNode.label}</h4>
-                          <button
-                            onClick={() => setSelectedNode(null)}
-                            className="text-[#8892a4] hover:text-[#e2e8f0] transition-colors"
-                          >
-                            ✕
-                          </button>
-                        </div>
-                        <p className="text-sm text-[#8892a4] mb-3">«{selectedNode.role}»</p>
-                        <div className="space-y-2">
-                          <div>
-                            <span className="text-xs text-[#6b7280] uppercase tracking-wider">Methods</span>
-                            <ul className="mt-1 space-y-1">
-                              {selectedNode.methods.map((m, i) => (
-                                <li key={i} className="text-sm text-[#a0a8b8] font-mono">
-                                  {m}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          {selectedNode.fields && (
-                            <div>
-                              <span className="text-xs text-[#6b7280] uppercase tracking-wider">Fields</span>
-                              <ul className="mt-1 space-y-1">
-                                {selectedNode.fields.map((f, i) => (
-                                  <li key={i} className="text-sm text-[#6b7280] font-mono">
-                                    {f}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Sequence View */}
-                {viewMode === 'sequence' && (
-                  <div className="flex flex-col gap-4">
-                    <div className="overflow-x-auto">
-                      <SequenceDiagram
-                        actors={pattern.runtimeSequence.actors}
-                        steps={pattern.runtimeSequence.steps}
-                        currentStep={stepper.currentStep}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* Before/After View */}
-                {viewMode === 'before-after' && (
-                  <ComingSoon />
-                )}
-              </div>
-
               {/* Step Controls — only in sequence mode */}
               {viewMode === 'sequence' && (
-                <div className="p-4 space-y-3 border-t border-[#2a2d3e]">
+                <div className="p-4 space-y-3 border-b border-[#2a2d3e] shrink-0 bg-[#161b22] z-10 relative">
                   {/* Media player controls */}
                   <div className="step-controls">
                     {/* Skip to start */}
@@ -282,7 +209,7 @@ export function PatternPage({ pattern }: PatternPageProps) {
                     </span>
 
                     {/* Speed selector */}
-                    <div className="speed-selector">
+                    <div className="speed-selector hidden sm:flex">
                       {[1000, 2000, 3000].map((speed) => (
                         <button
                           key={speed}
@@ -297,29 +224,98 @@ export function PatternPage({ pattern }: PatternPageProps) {
 
                   {/* Explanation card */}
                   {currentStepData && (
-                    <div className="explanation-card">
+                    <div className="explanation-card mt-3">
                       <p>{currentStepData.explanation}</p>
                     </div>
                   )}
                 </div>
               )}
+
+              {/* Architecture Content */}
+              <div className="flex-1 p-4 overflow-y-auto min-h-0">
+                {/* Structure View */}
+                {viewMode === 'structure' && (
+                  <div className="flex flex-col gap-4">
+                    <div className="overflow-x-auto">
+                      <ClassDiagram
+                        nodes={pattern.structureDiagram.nodes}
+                        edges={pattern.structureDiagram.edges}
+                        onNodeClick={setSelectedNode}
+                      />
+                    </div>
+                    {/* Node detail panel */}
+                    {selectedNode && (
+                      <div className="p-4 bg-[#222536] rounded-lg border border-[#2a2d3e]">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-semibold text-[#e2e8f0]">{selectedNode.label}</h4>
+                          <button
+                            onClick={() => setSelectedNode(null)}
+                            className="text-[#8892a4] hover:text-[#e2e8f0] transition-colors"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                        <p className="text-sm text-[#8892a4] mb-3">«{selectedNode.role}»</p>
+                        <div className="space-y-2">
+                          <div>
+                            <span className="text-xs text-[#6b7280] uppercase tracking-wider">Methods</span>
+                            <ul className="mt-1 space-y-1">
+                              {selectedNode.methods.map((m, i) => (
+                                <li key={i} className="text-sm text-[#a0a8b8] font-mono">
+                                  {m}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          {selectedNode.fields && (
+                            <div>
+                              <span className="text-xs text-[#6b7280] uppercase tracking-wider">Fields</span>
+                              <ul className="mt-1 space-y-1">
+                                {selectedNode.fields.map((f, i) => (
+                                  <li key={i} className="text-sm text-[#6b7280] font-mono">
+                                    {f}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Sequence View */}
+                {viewMode === 'sequence' && (
+                  <div className="flex flex-col gap-4">
+                    <div className="overflow-x-auto">
+                      <SequenceDiagram
+                        actors={pattern.runtimeSequence.actors}
+                        steps={pattern.runtimeSequence.steps}
+                        currentStep={stepper.currentStep}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* Before/After View */}
+                {viewMode === 'before-after' && (
+                  <ComingSoon />
+                )}
+              </div>
             </div>
           </div>
 
           {/* Right Column: Code Examples */}
-          <div className="w-full lg:w-[45%] flex-shrink-0">
-            <div className="flex flex-col h-full">
-              <h3 className="text-sm font-semibold text-[#e2e8f0] mb-2 tracking-wide">
+          <div className="w-full lg:w-[45%] flex-shrink-0 min-h-0">
+            <div className="flex flex-col h-full min-h-0">
+              <h3 className="text-sm font-semibold text-[#e2e8f0] mb-2 tracking-wide shrink-0">
                 Code Examples
               </h3>
-              <div className="flex-1 min-h-[400px]">
+              <div className="flex-1 min-h-[400px] lg:min-h-0 min-w-0">
                 <CodeSandbox
                   codeExamples={pattern.codeExamples}
-                  highlightLines={codeHighlight ? {
-                    startLine: codeHighlight.startLine,
-                    endLine: codeHighlight.endLine,
-                  } : undefined}
-                  activeLanguage={codeHighlight?.language}
+                  codeHighlight={codeHighlight}
                 />
               </div>
             </div>
